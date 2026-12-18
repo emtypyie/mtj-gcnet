@@ -1,0 +1,247 @@
+# RQ3: does protecting the top weight slices rescue a write-error-limited chip? (13 Dec 2026)
+
+Follow-up to `docs/review/2026-12-13-rq3-jane.md` (the 100-chip × 4-WER × 3-protocol sweep).
+That note ended with the observation that chip failure is a **threshold on the number of flips**
+and that single **high-order-slice** flips are what kill a flight. This note tests the obvious
+cheap fix: keep the write-error rate on the *lower* slices and protect only the top 1–3 magnitude
+slices, and score everything at the tolerance mema **froze on 13 Dec**: a flight arrives if its
+final miss is under **300,000 km**, each chip is scored by the **% of its flights that arrive**,
+median as backup, p95 never gates, velocity reported only.
+
+Run on **jane** (Nyarch Linux, i5-13420H, 8 GB RAM, CPU only, `--threads 3`, 2 arms at a time).
+Net `gcnet_big_refined2.pt`, run folder `big`, its 1,000 held-out starts, `zoh` mode, `dt` 0.01,
+`control_dt` 0.05, 100 flights per chip. Chip: 14-bit weights, ideal DAC/ADC, `device_sigma=0`,
+`read_noise=0`, differential encoding, `state_map` 1=P, gap E error model. Same chip seeds as
+yesterday's sweep, so the k = 0 rows are a direct re-score of it.
+
+## The question, and what "protection" means here
+
+A weight is bit-sliced, and a flip on magnitude slice *k* moves that weight by 2^k quanta. At 14
+bits, one flip on the top slice is a 4096-quanta error — bigger than most weights. So the model
+buys protection the way hardware would: an **extra write-verify, a redundant copy, or a safer
+write scheme applied only to those cells**.
+
+Implementation (`protect_top_slices = k`, `protect_factor` in `MTJConfig`; `program_states()` in
+`code/gcnet/mtj_errors.py`): every cell's relative write-error rate is multiplied by
+`protect_factor` if the cell sits in one of the k most significant slices. With the default
+`ber_match="exact"` the **realised flip count stays at `wer_mean × cells`**, so protection is
+tested as *"the same number of flips, none of them on the top slices"* — the flips move down the
+slice stack instead of disappearing. `protect_factor = 0.0` is a perfect extra verify,
+`0.1` is one extra verify on a ~10⁻² raw rate, `1.0` is no protection at all (bit-identical to
+k = 0, checked in the self-test). Back-hopping is a separate mechanism and is *not* scaled.
+
+Cell cost is the share of the chip that must be protected: `k/(weight_bits−1)` for differential
+encoding, `k/weight_bits` for reference.
+
+| 14-bit differential | cells in the protected slices |
+|---|---|
+| k = 0 | 0 % |
+| k = 1 | 7.7 % |
+| k = 2 | 15.4 % |
+| k = 3 | 23.1 % |
+
+The count is per chip: about 882,000 cells for the whole 14-bit differential network, so k = 2
+adds about 136,000 extra-verified cells.
+
+## The ceiling: what this chip does with no write error at all
+
+Before protection can be credited with anything, the clean chip has to be scored. On the same
+100 held-out starts:
+
+| 14-bit chip, WER 0, 100 flights | % of flights < 300,000 km | median miss |
+|---|---|---|
+| float net (no chip) | **89 %** | 117,058 km |
+| ideal clean chip, `device_sigma=0`, `read_noise=0` | **11 %** | 534,226 km |
+
+So at the frozen tolerance **quantisation, not write error, sets the arrival rate**. 14-bit
+weight quantisation alone drops the arrival rate from 89 % to 11 %. Every write-error result below
+is therefore reported **relative to that 11 % ceiling**: the question is whether protection keeps
+a chip near its clean-chip arrival rate, not whether it passes 300k on its own.
+
+Sensitivity of the float net to the threshold, for scale (100 starts):
+
+| tolerance | 300k | 200k | 150k | 100k |
+|---|---|---|---|---|
+| float net arrives | 89.0 % | 73.0 % | 59.0 % | 40.0 % |
+
+## Grid
+
+`python scripts/16_mtj_errors.py --run big --model gcnet_big_refined2.pt --set weight_bits=14
+adc_bits=none dac_bits=none device_sigma=0 read_noise=0 --encoding differential --state-map 1=P
+--twin --chips 100 --n 100 --threads 3 --tol-km 300000 --wer 1e-6 1e-5 --programming <proto>
+--wer-ratio <r> --protect-top-slices 0 1 2 3 --protect-factor 0.0 --out <arm>`, then the same
+command with `--protect-top-slices 2 --protect-factor 0.1`.
+
+- WER 10⁻⁶ and 10⁻⁵ (the two rates that separate clean chips from broken ones), `overwrite` at
+  ratio 1 and ratio 30, plus `reset_then_write` at ratio 1.
+- k = 0, 1, 2, 3 at `protect_factor = 0`, plus k = 2 at `protect_factor = 0.1` (a *partial*
+  protection, the realistic case if one extra verify only divides the rate by ten).
+- 100 chip seeds per cell, each asymmetric chip paired with its matched symmetric twin on the same
+  seed and realised flip count.
+
+## Results
+
+The grid is **complete**: `overwrite`@ratio 1, @ratio 30 and `reset_then_write`@ratio 1, both WERs,
+k = 0–3 plus the k = 2 / factor 0.1 arm, 100 chips per cell and both arms. Every row below is
+100 chips × 100 flights = 10,000 flights (the symmetric twin is a separate 100-chip block, so a
+protocol/ratio cell is 20,000 flights). Generated by `scripts/24_rq3_summary.py --min-chips 90` into
+`docs/review/artifacts/rq3-protection/rq3_tables.md`. Total: 6,004 chip rows × 100 flights, about
+7 h 45 min of jane's 12 threads at 2–3 threads per arm.
+
+The k = 0 rows reproduce yesterday's sweep exactly (110/110 cells identical median miss and flip
+count, checked cell by cell), so this is a re-score of the same chips under the frozen rule, not a
+new experiment. The clean-chip reference on these same 100 seeds is **14.3 % of flights arriving**
+(pooled) / 11.0 % for the median chip, median miss 534,226 km.
+
+### WER 10⁻⁵: protection is a large, monotone gain
+
+Median chip miss, pooled % of flights arriving, and the fraction of chips whose own median is over
+300k km. 100 chips per cell; the symmetric twin rows are shared by all protocols (ratio does not
+enter the symmetric arm).
+
+| arm | prot k | cell cost | median chip miss | % flights arrived (pooled) | median % arrived per chip | chips median > 300k |
+|---|---|---|---|---|---|---|
+| asym @ratio 1 | 0 | 0 % | 3,265,054 km | 6.7 % | 0.0 % | 0.94 |
+| | 1 | 7.7 % | 1,689,315 | 15.4 % | 0.0 % | 0.85 |
+| | 2 | 15.4 % | 849,880 | 16.7 % | 0.0 % | 0.86 |
+| | 3 | 23.1 % | **545,422** | **22.0 %** | **8.5 %** | 0.82 |
+| asym @ratio 30 | 0 | 0 % | 2,068,007 | 12.9 % | 0.0 % | 0.87 |
+| | 1 | 7.7 % | 1,092,179 | 18.4 % | 0.0 % | 0.80 |
+| | 2 | 15.4 % | 826,141 | 20.3 % | 0.0 % | 0.77 |
+| | 3 | 23.1 % | **582,096** | **26.8 %** | **8.0 %** | 0.73 |
+| asym reset_then_write | 0 | 0 % | 3,169,217 | 8.3 % | 0.0 % | 0.92 |
+| | 1 | 7.7 % | 1,401,317 | 12.4 % | 0.0 % | 0.87 |
+| | 2 | 15.4 % | 835,163 | 18.0 % | 0.0 % | 0.82 |
+| | 3 | 23.1 % | **590,706** | **21.0 %** | **7.0 %** | 0.81 |
+| sym twin | 0 | 0 % | 3,258,687 | 5.0 % | 0.0 % | 0.96 |
+| | 1 | 7.7 % | 1,641,491 | 10.3 % | 0.0 % | 0.91 |
+| | 2 | 15.4 % | 1,055,472 | 10.9 % | 0.0 % | 0.91 |
+| | 3 | 23.1 % | 935,250 | 11.0 % | 0.0 % | 0.90 |
+
+- Median chip miss falls **6×** (3.27M → 0.55M km), the pooled arrival rate rises **3.3×**
+  (6.7 % → 22.0 %), and the median chip's own arrival rate goes from a hard 0 % to 8.5 %, against
+  the **11.0 %** clean-chip median. So at 10⁻⁵ protection recovers most of the write-error penalty:
+  the typical chip is within 2.5 points of a chip with no write errors at all, and the pooled flight
+  rate is *above* the clean chip's pooled 14.3 % on the same seeds.
+- The effect is **monotone in k** and already large at k = 1 (7.7 % of cells): 58 % of the k = 3
+  reduction in median miss, 57 % of the arrival gain. k = 2 adds little in median miss but continues
+  the trend in the pooled rate; k = 3 is where the per-chip median arrival finally leaves zero,
+  because that is the point where the top three slices — the ones that dominate a 14-bit weight — are
+  clean. Cost-benefit: **k = 1–2 is the cheap sweet spot, k = 3 is the one that changes the verdict.**
+- Most of the residual damage is not write-related. A *flip-free* chip on these seeds has median
+  534,226 km and only 11 % arrivals. k = 3 lands at 545,422 km. **Quantisation, not write error, is
+  the gate at 300k**: protection removes the write-error penalty on top of it, but it cannot make a
+  14-bit chip arrive reliably on its own.
+- **The three programming schemes agree.** `reset_then_write` (worst at k = 0 in yesterday's sweep)
+  moves 3.17M → 1.40M → 0.84M → 0.59M km, pooled arrivals 8.3 % → 21.0 %, median chip arrivals
+  0 % → 7.0 %; its paired mean miss goes 10.67M → 1.13M km (ratio 0.326, 47 chips helped / 11 hurt)
+  and the chips damaged beyond 3× clean fall 0.63 → 0.17. That is the same shape and the same size
+  as `overwrite`@1, so the finding is a property of *where the flips are*, not of the write protocol.
+
+### WER 10⁻⁶: protection works on the tail, not the rate
+
+At 10⁻⁶ most chips carry 0–2 flips, so the median chip is the clean chip (534,226 km) at every k in
+every arm. Protection shows up only in the damaged tail:
+
+| 10⁻⁶, chips whose own median > 3× clean | k = 0 | k = 1 | k = 2 | k = 3 |
+|---|---|---|---|---|
+| asym @ratio 1 | 0.10 | 0.08 | 0.04 | **0.00** |
+| asym @ratio 30 | 0.07 | 0.05 | 0.04 | 0.01 |
+| sym twin | 0.08 | 0.02 | 0.02 | 0.01 |
+
+Paired on the same seeds (asym @ratio 1), the mean miss goes 1.82M → 1.74M → 0.63M → 0.55M km, i.e.
+the *mean* is dragged down by exactly the chips that a single top-slice flip had destroyed, while the
+median never moves. That is the correct description of this rate: a **single-flip insurance policy**.
+At 10⁻⁶ it buys no arrivals (13.3 % → 13.4 % pooled), it buys the absence of catastrophes.
+
+### Paired effect: same flips, moved down the slice stack
+
+Same chip seed and same realised flip count in both members of the pair, so only the *placement* of
+the flips differs. `d arrival` is the change in the chip's % of flights arriving (percentage points).
+
+| 10⁻⁵, asym @ratio 1 | k = 1 | k = 2 | k = 3 |
+|---|---|---|---|
+| chips helped / hurt (arrivals) | 22 / 3 | 33 / 5 | **51 / 8** |
+| mean d arrival | +8.7 pp | +10.0 pp | **+15.3 pp** |
+| mean miss | 4.42M km | 1.94M km | **1.02M km** (from 7.36M) |
+| median miss ratio vs k = 0 | 1.000 | 0.628 | **0.216** |
+
+At 10⁻⁵ the median chip still sits above 300k even at k = 3, so the *median* miss ratio is 1.000 for
+k = 1–2 and only k = 3 moves it (0.216, a 4.6× cut). The mean and the arrival count move earlier and
+harder, which is the signature of a fix that rescues the worst chips.
+
+### The fix is slice-location-specific, not direction-specific
+
+The symmetric twins improve too: at 10⁻⁵ their mean miss goes 15.7M → 2.16M km (ratio 0.594), with
+33 chips helped and 7 hurt at k = 3. Protection does not address P→AP vs AP→P at all; it addresses
+*where* a flip lands. Consequently the asymmetric/symmetric median ratio **falls** as k grows:
+
+| 10⁻⁵, asym / sym median ratio | k = 0 | k = 1 | k = 2 | k = 3 |
+|---|---|---|---|---|
+| overwrite @ratio 1 | 1.022 | 0.911 | 0.896 | 0.648 |
+| overwrite @ratio 30 | 0.538 | 0.834 | 1.000 | 0.505 |
+
+So RQ3's answer is unchanged and sharpened: at equal mean BER the *direction* of the errors is not a
+lever (yesterday's n = 100 result, still no significant systematic penalty), and **once the top slices
+are protected, direction matters even less**, because what was left of the directional signal was
+carried by flips on those slices.
+
+### One realistic extra verify captures 94 % of the ideal fix
+
+`protect_factor = 0.0` is a *perfect* extra verify. The more realistic case is one extra verify that
+divides the top-slice rate by ten (`factor = 0.1`; under `ber_match="exact"` the saved flips are pushed
+onto the lower slices, so the same total flip count is still flown — a real verify would also *remove*
+them, so this is a conservative lower bound). At 10⁻⁵, k = 2:
+
+| 10⁻⁵, `overwrite`@1 | k = 0 | k = 2, one verify (factor 0.1) | k = 2, perfect (factor 0) |
+|---|---|---|---|
+| median chip miss | 3,265,054 km | 988,838 km | 849,880 km |
+| % of the k = 0 → perfect gain captured | — | **94 %** | 100 % |
+| pooled % flights arrived | 6.7 % | 15.4 % | 16.7 % |
+| chips helped / hurt vs k = 0 | — | 27 / 4 | 33 / 5 |
+
+`overwrite`@30 behaves the same way (2.07M → 0.90M with one verify vs 0.83M perfect, 94 % of the gain;
+pooled arrivals 12.9 % → 18.0 % vs 20.3 %). At 10⁻⁶ nothing moves, as expected. Practical reading:
+**a single extra write-verify on the top two slices is enough; there is little to buy by making that
+verify perfect.**
+
+### One observation to flag, not a claim
+
+At 10⁻⁵ / k = 3, both the pooled arrival rate (22.0 % vs 14.3 %) and the fraction of chips under
+tolerance (0.82 vs 0.94 for a flip-free chip) are *better* than a chip with no write errors. The
+plausible reading is that the surviving flips are all on slices ≤ 10, i.e. weight perturbations of
+about 0.1 % of full scale, and a small random perturbation of a 14-bit quantised net acts like
+dithering and partially cancels the systematic endgame drift that quantisation introduces. We have
+not tested that mechanism (it would need a deliberate low-slice noise sweep), so treat this as an
+observation and not as a result to build on.
+
+### What this means for the frozen task
+
+1. Protection is a **cheap, real, but partial** fix. 7.7 % of cells (k = 1) already recovers more
+   than half of the achievable gain; 23.1 % (k = 3) takes the 10⁻⁵ chip from "all flights miss" to
+   "the typical chip arrives on 8.5 % of flights, pooled 22 %".
+2. It does **not** make a 14-bit chip meet the 300k tolerance, because a perfect 14-bit chip does not
+   either (11 %). The two fixes are orthogonal: protection removes write-error damage, more weight
+   bits or chip-aware training remove the quantisation damage. Both are needed.
+3. Applied to the real task (T × 1.10 margin net, chip-aware training), the natural place is the
+   slices that the chip-aware net leaves fragile. The margin net has not been swept here.
+
+
+
+## Code and reproduction
+
+- `code/gcnet/config.py`: `protect_top_slices` (int, default 0), `protect_factor` (float, default
+  0.0). Defaults leave every earlier result bit-identical.
+- `code/gcnet/mtj_errors.py`: `slice_cell_fraction()`, `top_slice_mask()`, the rate scaling in
+  `program_states()`, `info["protect_cells"]`, and 9 new self-test assertions (including one that
+  runs the protection end-to-end through a built chip). `python -m gcnet.mtj_errors` → PASS.
+- `code/scripts/16_mtj_errors.py`: `--protect-top-slices`, `--protect-factor`, `--tol-km`
+  (default 300,000) and the new CSV columns `tol_km, pct_arrived, protect_cells, protect_frac`.
+- `code/scripts/24_rq3_summary.py`: rewritten for the frozen scoring (per-chip % arrived, cell
+  cost, pooled and paired tables, p95 no longer gates; pre-13-Dec CSVs without per-flight data
+  show "-" for the arrival columns).
+- `code/scripts/14_mtj_sweep.py`: the `--selftest` ideal-chip check now compares the chip with an
+  explicit 8-bit per-column fake-quant network (`DigitalLinear`) instead of the float net. The old
+  2e-3 threshold was tuned on `gcnet_refined2.pt` (5.6e-4) and fails on the current default
+  `gcnet_big_refined2.pt`, which is far sharper (1.3e-2); the new check is exact for any net
+  (7e-9 mean 1-cos) and still reports the vs-float number. Both self-tests PASS.

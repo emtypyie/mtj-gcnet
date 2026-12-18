@@ -1,0 +1,51 @@
+{
+  "seconds": 2114.4620110988617,
+  "device": "cuda",
+  "args": {
+    "run": "big_m110",
+    "init": "runs/cloud_margin/arm1.10_warm/polished.pt",
+    "out": "gcnet_m110_hw_w8.pt",
+    "margin": 0.882939,
+    "weight_bits": 8,
+    "dac_bits": null,
+    "dac_first": "same",
+    "tmr": 1.5,
+    "device_sigma": 0.0,
+    "standin": "fast",
+    "adc_bits": 9,
+    "read_noise": 0.01,
+    "rows": 32,
+    "adc_range": "layer",
+    "n_reads": 1,
+    "digital": "none",
+    "weight_decay": 0.0,
+    "train_wer": 0.0,
+    "recal_every": 20,
+    "cal_states": 8000,
+    "iterations": 300,
+    "batch_flights": 256,
+    "lr": 3e-06,
+    "min_lr": 1e-08,
+    "patience": 5,
+    "grad_clip": 1.0,
+    "dt": 0.05,
+    "control_dt": 0.05,
+    "n_val": 200,
+    "val_chips": 2,
+    "val_every": 10,
+    "seed": 0,
+    "device": null,
+    "threads": 0,
+    "live_every": 1,
+    "live_keep": true
+  },
+  "before": {
+    "pos_km_mean": 28213160.0,
+    "pos_km_median": 28242366.0
+  },
+  "best": {
+    "iter": 100.0,
+    "pos_km_mean": 135307.234375,
+    "pos_km_median": 132133.65625
+  }
+}

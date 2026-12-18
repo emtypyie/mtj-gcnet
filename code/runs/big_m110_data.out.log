@@ -1,0 +1,4 @@
+[time] k=1.1 train delta=0.001: 2414.8 s
+[time] k=1.1 train delta=0.08: 2638.6 s
+[time] k=1.1 eval: 56.4 s
+k=1.1: g=0.8829, train 100000, eval 1000 -> D:\EMTYPYIE\MTJ-Shi\code\runs\big_m110

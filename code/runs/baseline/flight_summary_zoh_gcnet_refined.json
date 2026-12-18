@@ -1,0 +1,25 @@
+{
+  "n": 500,
+  "diverged": 0,
+  "pos_err_km_mean": 739057.375,
+  "pos_err_km_median": 643756.375,
+  "pos_err_km_p95": 1685295.125,
+  "vel_err_ms_mean": 78.97923278808594,
+  "vel_err_ms_median": 68.25334167480469,
+  "vel_err_ms_p95": 177.1334228515625,
+  "seconds": 7.16632604598999,
+  "device": "cuda",
+  "mode": "zoh",
+  "dt": 0.01,
+  "expert_check": {
+    "n": 500,
+    "diverged": 0,
+    "pos_err_km_mean": 2.711680054436187,
+    "pos_err_km_median": 2.7116640423257614,
+    "pos_err_km_p95": 3.124344009584488,
+    "vel_err_ms_mean": 0.0004773976964012486,
+    "vel_err_ms_median": 0.0004554347229360809,
+    "vel_err_ms_p95": 0.0009203991194576227
+  },
+  "model": "gcnet_refined.pt"
+}

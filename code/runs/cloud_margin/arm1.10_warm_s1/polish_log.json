@@ -1,0 +1,52 @@
+{
+  "seconds": 6110.2902138233185,
+  "cfg": {
+    "pool": "narrow",
+    "mode": "zoh",
+    "dt": 0.01,
+    "iterations": 150,
+    "batch_flights": 256,
+    "optimizer": "adam",
+    "ls_step0": 0.0001,
+    "lr": 3e-07,
+    "plateau_patience": 5,
+    "plateau_factor": 0.3,
+    "min_lr": 1e-07,
+    "grad_clip": 1.0,
+    "w_pos": 1.0,
+    "w_vel": 1.0,
+    "n_val": 200,
+    "val_every": 20,
+    "float64": false,
+    "seed": 1
+  },
+  "val_before": [
+    0.0,
+    NaN,
+    19901.1796875,
+    16506.109375,
+    4.6203813552856445,
+    3e-07,
+    0.0
+  ],
+  "val_last": [
+    150.0,
+    3.1490969831793336e-08,
+    13995.912109375,
+    11742.6748046875,
+    3.6086835861206055,
+    3e-07,
+    6076.44149518013
+  ],
+  "eval": {
+    "n": 500,
+    "diverged": 0,
+    "pos_median": 12728.50390625,
+    "pos_mean": 14207.1923828125,
+    "pos_p95": 31373.97265625,
+    "vel_median": 3.0868771076202393,
+    "vel_mean": 3.664858341217041,
+    "pct_arrived": 1.0,
+    "tol_km": 300000.0
+  }
+}

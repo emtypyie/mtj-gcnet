@@ -1,0 +1,51 @@
+{
+  "seconds": 15.54201078414917,
+  "device": "cpu",
+  "args": {
+    "run": "mtest",
+    "init": "net.pt",
+    "out": "g_hw_smoke.pt",
+    "margin": 0.882939,
+    "weight_bits": 8,
+    "dac_bits": null,
+    "dac_first": "same",
+    "tmr": 1.5,
+    "device_sigma": 0.0,
+    "standin": "exact",
+    "adc_bits": null,
+    "read_noise": 0.0,
+    "rows": 32,
+    "adc_range": "layer",
+    "n_reads": 1,
+    "digital": "none",
+    "weight_decay": 0.0,
+    "train_wer": 0.0,
+    "recal_every": 20,
+    "cal_states": 8000,
+    "iterations": 1,
+    "batch_flights": 4,
+    "lr": 1e-05,
+    "min_lr": 1e-08,
+    "patience": 5,
+    "grad_clip": 1.0,
+    "dt": 0.05,
+    "control_dt": 0.05,
+    "n_val": 3,
+    "val_chips": 1,
+    "val_every": 1,
+    "seed": 0,
+    "device": "cpu",
+    "threads": 2,
+    "live_every": 0,
+    "live_keep": false
+  },
+  "before": {
+    "pos_km_mean": 82086120.0,
+    "pos_km_median": 82035632.0
+  },
+  "best": {
+    "iter": 1.0,
+    "pos_km_mean": 79298720.0,
+    "pos_km_median": 79230632.0
+  }
+}

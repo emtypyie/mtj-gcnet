@@ -1,0 +1,7 @@
+device=cuda pool=narrow (50021 start states) cfg={'pool': 'narrow', 'mode': 'zoh', 'dt': 0.05, 'iterations': 1000, 'batch_flights': 512, 'optimizer': 'linesearch', 'ls_step0': 0.0001, 'lr': 3e-07, 'plateau_patience': 5, 'plateau_factor': 0.3, 'min_lr': 1e-07, 'grad_clip': 1.0, 'w_pos': 1.0, 'w_vel': 1.0, 'n_val': 500, 'val_every': 20, 'float64': False, 'seed': 0}
+before refinement: val pos mean 1.528e+06 km, median 1.532e+06 km, vel mean 116.9 m/s
+iter    20 loss 4.106e-06 | val pos mean 1.633e+05 km median 1.473e+05 km | vel mean 14.71 m/s | lr 2.0e-07 | 300s
+iter    40 loss 1.923e-06 | val pos mean 1.633e+05 km median 1.465e+05 km | vel mean 14.72 m/s | lr 4.5e-17 | 677s
+learning rate exhausted, stopping
+[time] refinement: 682.8 s
+saved gcnet_refined.pt; best val pos mean 1.633e+05 km at iter 20

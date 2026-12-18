@@ -1,0 +1,3 @@
+[driver] start 2026-12-13T00:10:00.0801173+05:30  host=FLAMEZXD
+[skip]  step1 hw_refine w8 (fast stand-in, 8-bit weights only)  (found runs\big\gcnet_big_hw_w8.pt)
+[start] step2 hw_refine combo (resume from best snap iter130, lr 1.5e-6)  2026-12-13T00:10:00.1181030+05:30

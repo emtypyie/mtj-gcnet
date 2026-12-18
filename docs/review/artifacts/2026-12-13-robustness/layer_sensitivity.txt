@@ -1,0 +1,24 @@
+ref only layer 0 at 8 bits median 2.09e+07 km, 0% <710k
+ref only layer 1 at 8 bits median 1.32e+07 km, 0% <710k
+ref only layer 2 at 8 bits median 4.08e+07 km, 0% <710k
+ref only layer 3 at 8 bits median 1.95e+06 km, 0% <710k
+ref only layer 0 at 10 bits median 2.22e+06 km, 0% <710k
+ref only layer 1 at 10 bits median 2.06e+06 km, 0% <710k
+ref only layer 2 at 10 bits median 6.51e+06 km, 0% <710k
+ref only layer 3 at 10 bits median 2.26e+06 km, 0% <710k
+ref only layer 0 at 12 bits median 5.09e+05 km, 80% <710k
+ref only layer 1 at 12 bits median 9.47e+05 km, 9% <710k
+ref only layer 2 at 12 bits median 3.32e+06 km, 0% <710k
+ref only layer 3 at 12 bits median 5.54e+05 km, 75% <710k
+hw_w8 only layer 0 at 8 bits (others 8-bit) median 6.27e+05 km, 58% <710k
+hw_w8 only layer 1 at 8 bits (others 8-bit) median 6.27e+05 km, 58% <710k
+hw_w8 only layer 2 at 8 bits (others 8-bit) median 6.27e+05 km, 58% <710k
+hw_w8 only layer 3 at 8 bits (others 8-bit) median 6.27e+05 km, 58% <710k
+hw_w8 only layer 0 at 10 bits (others 8-bit) median 1.57e+07 km, 0% <710k
+hw_w8 only layer 1 at 10 bits (others 8-bit) median 4.93e+06 km, 0% <710k
+hw_w8 only layer 2 at 10 bits (others 8-bit) median 3.03e+07 km, 0% <710k
+hw_w8 only layer 3 at 10 bits (others 8-bit) median 6.58e+05 km, 56% <710k
+hw_w8 only layer 0 at 12 bits (others 8-bit) median 1.37e+07 km, 0% <710k
+hw_w8 only layer 1 at 12 bits (others 8-bit) median 4.01e+06 km, 0% <710k
+hw_w8 only layer 2 at 12 bits (others 8-bit) median 3.6e+07 km, 0% <710k
+hw_w8 only layer 3 at 12 bits (others 8-bit) median 9.44e+05 km, 31% <710k

@@ -1,0 +1,20 @@
+{
+  "seconds": null,
+  "device": "cuda",
+  "best": {
+    "iter": 130,
+    "pos_km_mean": 55414215.0,
+    "pos_km_median": 55668783.0
+  },
+  "args": {
+    "standin": "exact",
+    "dac_bits": 10,
+    "adc_bits": 12,
+    "adc_range": "column",
+    "device_sigma": 0.01,
+    "read_noise": 0.005,
+    "lr": 3e-06,
+    "init": "gcnet_big_hw_w8.pt"
+  },
+  "note": "Recovered from live snapshot after the overnight run stopped early; halved-lr resume did not beat iter130."
+}

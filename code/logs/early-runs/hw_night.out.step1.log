@@ -1,0 +1,38 @@
+[driver] start 2026-12-12T23:03:27.8621269+05:30  host=FLAMEZXD
+[start] step1 hw_refine w8 (fast stand-in, 8-bit weights only)  2026-12-12T23:03:27.8916739+05:30
+device=cuda init=D:\EMTYPYIE\MTJ-Shi\code\checkpoints\gcnet_big_refined2.pt pool=50021 args={'run': 'big', 'init': 'gcnet_big_refined2.pt', 'out': 'gcnet_big_hw_w8.pt', 'weight_bits': 8, 'dac_bits': None, 'dac_first': 'same', 'tmr': 1.5, 'device_sigma': 0.0, 'standin': 'fast', 'adc_bits': 9, 'read_noise': 0.01, 'rows': 32, 'adc_range': 'layer', 'n_reads': 1, 'digital': 'none', 'weight_decay': 0.0, 'train_wer': 0.0, 'recal_every': 20, 'cal_states': 8000, 'iterations': 300, 'batch_flights': 256, 'lr': 3e-06, 'min_lr': 1e-08, 'patience': 5, 'grad_clip': 1.0, 'dt': 0.05, 'control_dt': 0.05, 'n_val': 200, 'val_chips': 2, 'val_every': 10, 'seed': 0, 'device': None, 'threads': 0, 'live_every': 1, 'live_keep': True}
+before: chip val pos mean 7.246e+07 km, median 7.241e+07 km, vel mean 6686 m/s
+iter    10 loss 1.647e-01 | chip val mean 5.255e+07 km median 5.253e+07 km | vel 5142 m/s | lr 3.0e-06 | 48s
+iter    20 loss 4.834e-02 | chip val mean 2.5e+07 km median 2.498e+07 km | vel 2727 m/s | lr 3.0e-06 | 95s
+iter    30 loss 2.094e-03 | chip val mean 5.312e+06 km median 5.239e+06 km | vel 405.7 m/s | lr 3.0e-06 | 148s
+iter    40 loss 7.798e-04 | chip val mean 4.269e+06 km median 4.247e+06 km | vel 235.2 m/s | lr 3.0e-06 | 199s
+iter    50 loss 1.183e-03 | chip val mean 4.457e+06 km median 4.452e+06 km | vel 235.5 m/s | lr 3.0e-06 | 251s
+iter    60 loss 4.061e-04 | chip val mean 2.645e+06 km median 2.663e+06 km | vel 179.2 m/s | lr 3.0e-06 | 301s
+iter    70 loss 2.015e-04 | chip val mean 1.645e+06 km median 1.546e+06 km | vel 139.4 m/s | lr 3.0e-06 | 375s
+iter    80 loss 1.205e-04 | chip val mean 1.435e+06 km median 1.277e+06 km | vel 117.9 m/s | lr 3.0e-06 | 440s
+iter    90 loss 8.001e-04 | chip val mean 4.414e+06 km median 4.505e+06 km | vel 234.7 m/s | lr 3.0e-06 | 491s
+iter   100 loss 9.583e-04 | chip val mean 4.381e+06 km median 4.454e+06 km | vel 234.2 m/s | lr 3.0e-06 | 542s
+iter   110 loss 3.431e-04 | chip val mean 2.616e+06 km median 2.62e+06 km | vel 184.4 m/s | lr 3.0e-06 | 592s
+iter   120 loss 1.602e-04 | chip val mean 1.917e+06 km median 1.917e+06 km | vel 147.3 m/s | lr 3.0e-06 | 643s
+iter   130 loss 3.939e-04 | chip val mean 2.985e+06 km median 2.999e+06 km | vel 207.8 m/s | lr 3.0e-06 | 696s
+iter   140 loss 7.846e-04 | chip val mean 4.047e+06 km median 4.045e+06 km | vel 215.2 m/s | lr 9.0e-07 | 750s
+iter   150 loss 7.659e-04 | chip val mean 3.993e+06 km median 4.02e+06 km | vel 217.1 m/s | lr 9.0e-07 | 800s
+iter   160 loss 5.913e-04 | chip val mean 3.422e+06 km median 3.464e+06 km | vel 219.3 m/s | lr 9.0e-07 | 852s
+iter   170 loss 5.633e-04 | chip val mean 3.381e+06 km median 3.401e+06 km | vel 219.4 m/s | lr 9.0e-07 | 902s
+iter   180 loss 5.447e-04 | chip val mean 3.346e+06 km median 3.361e+06 km | vel 218.7 m/s | lr 9.0e-07 | 954s
+iter   190 loss 5.792e-04 | chip val mean 3.417e+06 km median 3.372e+06 km | vel 218 m/s | lr 9.0e-07 | 1004s
+iter   200 loss 5.530e-04 | chip val mean 3.339e+06 km median 3.342e+06 km | vel 218.3 m/s | lr 2.7e-07 | 1056s
+iter   210 loss 5.417e-04 | chip val mean 3.329e+06 km median 3.332e+06 km | vel 218.5 m/s | lr 2.7e-07 | 1107s
+iter   220 loss 5.491e-04 | chip val mean 3.328e+06 km median 3.34e+06 km | vel 218.5 m/s | lr 2.7e-07 | 1158s
+iter   230 loss 5.106e-04 | chip val mean 3.203e+06 km median 3.232e+06 km | vel 218.2 m/s | lr 2.7e-07 | 1209s
+iter   240 loss 4.805e-04 | chip val mean 3.128e+06 km median 3.159e+06 km | vel 217.6 m/s | lr 2.7e-07 | 1260s
+iter   250 loss 4.562e-04 | chip val mean 3.012e+06 km median 3.06e+06 km | vel 213.2 m/s | lr 2.7e-07 | 1311s
+iter   260 loss 4.582e-04 | chip val mean 3.004e+06 km median 3.058e+06 km | vel 214.5 m/s | lr 8.1e-08 | 1362s
+iter   270 loss 4.536e-04 | chip val mean 3.005e+06 km median 3.055e+06 km | vel 214.4 m/s | lr 8.1e-08 | 1413s
+iter   280 loss 4.462e-04 | chip val mean 3.004e+06 km median 3.056e+06 km | vel 214.6 m/s | lr 8.1e-08 | 1465s
+iter   290 loss 4.513e-04 | chip val mean 3.003e+06 km median 3.055e+06 km | vel 214.2 m/s | lr 8.1e-08 | 1516s
+iter   300 loss 4.413e-04 | chip val mean 2.937e+06 km median 2.981e+06 km | vel 212 m/s | lr 8.1e-08 | 1587s
+[time] chip-aware refinement: 1591.1 s
+saved gcnet_big_hw_w8.pt; best chip val mean 1.435e+06 km (median 1.277e+06) at iter 80; before 7.246e+07 km
+[done]  step1 hw_refine w8 (fast stand-in, 8-bit weights only)  exit=0  2026-12-12T23:30:04.5441010+05:30
+[start] step2 hw_refine combo (exact stand-in, DAC10/ADC12 col, sigma 0.01, rn 0.005)  2026-12-12T23:30:04.5496134+05:30

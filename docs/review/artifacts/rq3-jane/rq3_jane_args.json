@@ -1,0 +1,125 @@
+{
+  "selftest": false,
+  "run": "big",
+  "model": "gcnet_big_refined2.pt",
+  "out": "rq3_jane",
+  "n": 100,
+  "chips": 10,
+  "chip_offset": 90,
+  "state_map": [
+    "1=P"
+  ],
+  "twin": true,
+  "set": [
+    "weight_bits=14",
+    "adc_bits=none",
+    "dac_bits=none",
+    "device_sigma=0",
+    "read_noise=0"
+  ],
+  "open_loop_states": 4000,
+  "cal_states": 8000,
+  "dt": 0.01,
+  "mode": "zoh",
+  "control_dt": 0.05,
+  "threads": 3,
+  "wer": [
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001
+  ],
+  "wer_ratio": [
+    30.0
+  ],
+  "programming": [
+    "overwrite"
+  ],
+  "encoding": [
+    "differential"
+  ],
+  "wer_sigma": [
+    0.5
+  ],
+  "backhop_frac": [
+    0.0
+  ],
+  "read_disturb": [
+    0.0
+  ],
+  "read_disturb_dir": [
+    "AP->P"
+  ],
+  "model_path": "/home/emty/EMTYPYIE/prod/MTJ-Shi/code/checkpoints/gcnet_big_refined2.pt",
+  "base_cfg": {
+    "r_p_ohm": 6000.0,
+    "tmr": 1.5,
+    "tmr_grid": [
+      0.5,
+      0.7,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "device_sigma": 0.0,
+    "read_noise": 0.0,
+    "weight_bits": 14,
+    "encoding": "differential",
+    "subtract_before_adc": true,
+    "dac_bits": null,
+    "adc_bits": null,
+    "adc_bits_grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "rows_per_read": 32,
+    "rows_grid": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "adc_clip_percentile": 99.9,
+    "wer_mean": 0.0,
+    "wer_grid": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001
+    ],
+    "wer_ratio": 1.0,
+    "wer_ratio_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "wer_lognormal_sigma": 0.5,
+    "programming": "reset_then_write",
+    "wer_model": "gapE",
+    "ber_match": "exact",
+    "write_verify_retries": 0,
+    "overwrite_prev_p": 0.5,
+    "backhop_frac": 0.0,
+    "backhop_floor": 0.015,
+    "backhop_dir": "P->AP",
+    "read_disturb_p": 0.0,
+    "read_disturb_dir": "AP->P",
+    "temp_c": 25.0,
+    "temp_grid_c": [
+      25,
+      50,
+      75,
+      100,
+      125
+    ],
+    "tmr_scale_at_125c": 0.7,
+    "recalibrate_adc": false,
+    "n_chips": 20
+  }
+}

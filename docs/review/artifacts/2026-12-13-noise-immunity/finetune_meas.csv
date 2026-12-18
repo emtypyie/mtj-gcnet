@@ -1,0 +1,5 @@
+net,sigma,dac,adc,meas_noise,iters,lr,chip,stage,read_noise,n,median_km,pct_arrived,pct_under_710k,vel_median_ms,finetune_seconds
+thr_q8,0.01,none,none,0.002,300,1e-05,0,before,0.0,100,53862660.0,0.0,0.0,3139.131591796875,0
+thr_q8,0.01,none,none,0.002,300,1e-05,0,before,0.005,100,62667212.0,0.0,0.0,3505.06396484375,0
+thr_q8,0.01,none,none,0.002,300,1e-05,0,after,0.0,100,7749295.5,0.0,0.0,472.8689880371094,1483
+thr_q8,0.01,none,none,0.002,300,1e-05,0,after,0.005,100,14612690.0,0.0,0.0,795.5689086914062,1483

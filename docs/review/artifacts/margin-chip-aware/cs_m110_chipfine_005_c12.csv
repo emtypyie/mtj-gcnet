@@ -1,0 +1,7 @@
+net,sigma,dac,adc,meas_noise,iters,lr,lr_end,exact,chip,stage,read_noise,n,n_reads,median_km,pct_arrived,pct_under_710k,vel_median_ms,finetune_seconds
+gcnet_m110_hw_w8.pt,0.005,none,none,0.0,300,1e-05,,True,12,before,0.0,100,1,58095372.0,0.0,0.0,5554.82861328125,0
+gcnet_m110_hw_w8.pt,0.005,none,none,0.0,300,1e-05,,True,12,before,0.00025,100,1,58105300.0,0.0,0.0,5555.67529296875,0
+gcnet_m110_hw_w8.pt,0.005,none,none,0.0,300,1e-05,,True,12,before,0.0005,100,1,58029108.0,0.0,0.0,5552.541015625,0
+gcnet_m110_hw_w8.pt,0.005,none,none,0.0,300,1e-05,,True,12,after,0.0,100,1,254398.6875,76.99999809265137,100.0,100.01881408691406,2250
+gcnet_m110_hw_w8.pt,0.005,none,none,0.0,300,1e-05,,True,12,after,0.00025,100,1,243213.609375,80.0000011920929,100.0,98.50965881347656,2250
+gcnet_m110_hw_w8.pt,0.005,none,none,0.0,300,1e-05,,True,12,after,0.0005,100,1,233400.03125,76.99999809265137,100.0,98.45491790771484,2250

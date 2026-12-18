@@ -1,0 +1,10 @@
+before refinement: val pos mean 1.076e+04 km, median 8900 km, vel mean 2.485 m/s
+iter    20 loss 1.829e-08 | val pos mean 1.557e+04 km median 1.461e+04 km | vel mean 2.785 m/s | lr 3.0e-07 | 753s
+iter    40 loss 1.244e-08 | val pos mean 9122 km median 8560 km | vel mean 2.177 m/s | lr 3.0e-07 | 1570s
+iter    60 loss 1.102e-08 | val pos mean 8262 km median 7051 km | vel mean 2.021 m/s | lr 3.0e-07 | 2116s
+iter    80 loss 8.920e-09 | val pos mean 8035 km median 6850 km | vel mean 1.932 m/s | lr 3.0e-07 | 2588s
+iter   100 loss 8.729e-09 | val pos mean 7909 km median 7470 km | vel mean 1.835 m/s | lr 3.0e-07 | 3036s
+iter   120 loss 7.748e-09 | val pos mean 7663 km median 6819 km | vel mean 1.724 m/s | lr 3.0e-07 | 3513s
+iter   140 loss 7.330e-09 | val pos mean 7454 km median 6432 km | vel mean 1.63 m/s | lr 3.0e-07 | 4025s
+iter   150 loss 6.428e-09 | val pos mean 7441 km median 6478 km | vel mean 1.612 m/s | lr 3.0e-07 | 4411s
+polish done 4448s eval {'n': 500, 'diverged': 0, 'pos_median': 6116.76123046875, 'pos_mean': 7355.56884765625, 'pos_p95': 16083.65625, 'vel_median': 1.3434747457504272, 'vel_mean': 1.5942283868789673, 'pct_arrived': 1.0, 'tol_km': 300000.0}

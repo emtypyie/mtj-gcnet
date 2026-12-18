@@ -1,0 +1,99 @@
+21:07 == queue runner start: codespace, 2 slots, queue /workspaces/MTJ-Shi/code/scripts/queues/codespace_2026-12-16.txt
+21:07 python ok: torch 2.15.0+cpu
+21:07 git pull ok
+21:07 start cs_m110_chipfine_005_c12 (try 1)
+21:08 start cs_m110_chipfine_005_c13 (try 1)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 16:07:41 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+21:37 push ok ([codespace] snapshot 21:37 IST)
+21:47 done cs_m110_chipfine_005_c12 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 16:17:10 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+21:47 push ok ([codespace] cs_m110_chipfine_005_c12)
+21:47 start cs_m110_chipfine_005_c14 (try 1)
+21:47 done cs_m110_chipfine_005_c13 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 16:17:21 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+21:47 push ok ([codespace] cs_m110_chipfine_005_c13)
+21:47 start cs_m110_chipfine_005_c15 (try 1)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 16:37:45 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+22:07 push ok ([codespace] snapshot 22:07 IST)
+22:27 done cs_m110_chipfine_005_c14 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 16:57:14 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+22:27 push ok ([codespace] cs_m110_chipfine_005_c14)
+22:27 start cs_m110_s1_chipfine_005_c32 (try 1)
+22:27 done cs_m110_chipfine_005_c15 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 16:57:31 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+22:27 push ok ([codespace] cs_m110_chipfine_005_c15)
+22:27 start cs_m110_s1_chipfine_005_c33 (try 1)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 17:07:50 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+22:37 push ok ([codespace] snapshot 22:37 IST)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 17:37:54 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+23:07 push ok ([codespace] snapshot 23:07 IST)
+23:12 done cs_m110_s1_chipfine_005_c32 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 17:42:19 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+23:12 push ok ([codespace] cs_m110_s1_chipfine_005_c32)
+23:12 start cs_m110_s1_chipfine_005_c34 (try 1)
+23:12 done cs_m110_s1_chipfine_005_c33 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 17:42:45 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+23:12 push ok ([codespace] cs_m110_s1_chipfine_005_c33)
+23:12 start cs_m110_s1_chipfine_005_c35 (try 1)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 18:07:59 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+23:38 push ok ([codespace] snapshot 23:37 IST)
+00:02 done cs_m110_s1_chipfine_005_c34 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 18:32:35 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+00:02 push ok ([codespace] cs_m110_s1_chipfine_005_c34)
+00:02 slot 1: queue empty
+00:02 done cs_m110_s1_chipfine_005_c35 (6 rows)
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/16 18:32:50 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+00:02 push ok ([codespace] cs_m110_s1_chipfine_005_c35)
+00:02 slot 2: queue empty

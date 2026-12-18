@@ -1,0 +1,10 @@
+chip 19 before    48 C hot : median 2.645e+07 km, 0% < 300k
+chip 19 before    48 C comp: median 3.013e+06 km, 0% < 300k
+chip 19 before    50 C hot : median 3.051e+06 km, 0% < 300k
+chip 19 before    52 C hot : median 5.549e+07 km, 0% < 300k
+chip 19 before    52 C comp: median 3.123e+06 km, 0% < 300k
+chip 19 after     48 C hot : median 3.552e+07 km, 0% < 300k
+chip 19 after     48 C comp: median 1.214e+05 km, 99% < 300k
+chip 19 after     50 C hot : median 1.389e+05 km, 99% < 300k
+chip 19 after     52 C hot : median 4.686e+07 km, 0% < 300k
+chip 19 after     52 C comp: median 1.447e+05 km, 100% < 300k

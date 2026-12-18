@@ -1,0 +1,170 @@
+{
+  "chip": "calibrated chip, 0.5% spread, chip seed 1",
+  "layers": [
+    {
+      "layer": 0,
+      "shape_in_out_slice_sign": [
+        6,
+        128,
+        7,
+        2
+      ],
+      "cells": 10752,
+      "cells_P": 2985,
+      "cells_AP": 7767,
+      "R_P": {
+        "min": 5907.146948877776,
+        "max": 6119.458649616115,
+        "mean": 5999.715883631656,
+        "std": 29.95658711057518
+      },
+      "R_AP": {
+        "min": 14691.333572774818,
+        "max": 15258.852174747162,
+        "mean": 15000.939546788884,
+        "std": 75.59139629217597
+      },
+      "cells_changed_vs_ideal": 9,
+      "weights_changed_vs_ideal": 3
+    },
+    {
+      "layer": 1,
+      "shape_in_out_slice_sign": [
+        128,
+        128,
+        7,
+        2
+      ],
+      "cells": 229376,
+      "cells_P": 47013,
+      "cells_AP": 182363,
+      "R_P": {
+        "min": 5887.741600886732,
+        "max": 6125.465930357236,
+        "mean": 6000.072059165928,
+        "std": 29.908151469574104
+      },
+      "R_AP": {
+        "min": 14672.277859872274,
+        "max": 15315.397571202822,
+        "mean": 15000.15696034757,
+        "std": 74.88490625592858
+      },
+      "cells_changed_vs_ideal": 475,
+      "weights_changed_vs_ideal": 243
+    },
+    {
+      "layer": 2,
+      "shape_in_out_slice_sign": [
+        128,
+        128,
+        7,
+        2
+      ],
+      "cells": 229376,
+      "cells_P": 38363,
+      "cells_AP": 191013,
+      "R_P": {
+        "min": 5883.431211703254,
+        "max": 6150.3729977237535,
+        "mean": 5999.973923670736,
+        "std": 30.071467101984215
+      },
+      "R_AP": {
+        "min": 14663.339523335415,
+        "max": 15348.833883121491,
+        "mean": 15000.134156020467,
+        "std": 74.8498657599924
+      },
+      "cells_changed_vs_ideal": 199,
+      "weights_changed_vs_ideal": 107
+    },
+    {
+      "layer": 3,
+      "shape_in_out_slice_sign": [
+        128,
+        4,
+        7,
+        2
+      ],
+      "cells": 7168,
+      "cells_P": 1905,
+      "cells_AP": 5263,
+      "R_P": {
+        "min": 5895.333757699937,
+        "max": 6107.89789884757,
+        "mean": 6000.958255766209,
+        "std": 29.970779900779966
+      },
+      "R_AP": {
+        "min": 14716.110791828942,
+        "max": 15292.73260001689,
+        "mean": 15000.41094654149,
+        "std": 75.38315621655497
+      },
+      "cells_changed_vs_ideal": 542,
+      "weights_changed_vs_ideal": 137
+    }
+  ],
+  "total": {
+    "cells": 476672,
+    "cells_P": 90266,
+    "cells_AP": 386406,
+    "R_P": {
+      "min": 5883.431211703254,
+      "max": 6150.3729977237535,
+      "mean": 6000.037275842768,
+      "std": 29.98098289273178
+    },
+    "R_AP": {
+      "min": 14663.339523335415,
+      "max": 15348.833883121491,
+      "mean": 15000.164877293206,
+      "std": 74.88875472842946
+    },
+    "cells_changed_vs_ideal": 1225
+  },
+  "net": "checkpoints/gcnet_m110_hw_w8.pt",
+  "weight_bits": 8,
+  "encoding": "differential",
+  "R_P_nominal_ohm": 6000.0,
+  "TMR_nominal": 1.5,
+  "R_AP_nominal_ohm": 15000.0,
+  "dac_bits": "ideal",
+  "adc_bits": "ideal",
+  "device_sigma": 0.005,
+  "chip_seed": 1,
+  "calibration": {
+    "iters": 300,
+    "lr": 1e-05,
+    "batch": 64,
+    "exact": true,
+    "seconds": 908
+  },
+  "check_max_rel_err_per_layer": [
+    1.472762461731962e-07,
+    2.801900840740999e-07,
+    5.338646996516579e-07,
+    3.1256193111809413e-07
+  ],
+  "flights_before_calibration": {
+    "read_noise": 0.0,
+    "n": 100,
+    "median_km": 215802.703125,
+    "pct_arrived": 77.99999713897705
+  },
+  "flights": [
+    {
+      "read_noise": 0.0,
+      "n": 100,
+      "median_km": 51012.7109375,
+      "pct_arrived": 100.0
+    },
+    {
+      "read_noise": 0.0005,
+      "n": 100,
+      "median_km": 100039.125,
+      "pct_arrived": 95.99999785423279
+    }
+  ]
+}

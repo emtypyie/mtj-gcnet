@@ -1,0 +1,51 @@
+{
+  "run": "baseline",
+  "model": "gcnet_ideal.pt",
+  "n": 500,
+  "dt": 0.01,
+  "control_dt": 0.05,
+  "open_loop_mean": 4.280042048776522e-05,
+  "open_loop_median": 4.183917917544022e-05,
+  "modes": {
+    "continuous": {
+      "n": 500,
+      "diverged": 0,
+      "pos_err_km_mean": 2189213.5,
+      "pos_err_km_median": 2197052.75,
+      "pos_err_km_p95": 3726467.5,
+      "vel_err_ms_mean": 221.903076171875,
+      "vel_err_ms_median": 221.05323791503906,
+      "vel_err_ms_p95": 387.0826721191406,
+      "seconds": 11.599381446838379,
+      "closest_km_median": 534883.3677379551,
+      "closest_km_p95": 1036574.5680393197,
+      "frac_near_target": 0.0,
+      "nn_expert_median": 0.0025887069644528983,
+      "nn_flown_median": 0.004201945342955595,
+      "nn_flown_p95": 0.013974018964438402,
+      "nn_flown_over_expert": 1.6231830796822695,
+      "spearman_openloop_vs_closedloop": 0.10890996577825804,
+      "spearman_p": 0.01483193663900646
+    },
+    "zoh": {
+      "n": 500,
+      "diverged": 0,
+      "pos_err_km_mean": 3575698.5,
+      "pos_err_km_median": 3576077.75,
+      "pos_err_km_p95": 5183329.5,
+      "vel_err_ms_mean": 317.9698181152344,
+      "vel_err_ms_median": 314.9135437011719,
+      "vel_err_ms_p95": 497.7392578125,
+      "seconds": 6.545161962509155,
+      "closest_km_median": 908988.2358455453,
+      "closest_km_p95": 1419468.4403672784,
+      "frac_near_target": 0.0,
+      "nn_expert_median": 0.0025887069644528983,
+      "nn_flown_median": 0.005802189474177376,
+      "nn_flown_p95": 0.02149022604444121,
+      "nn_flown_over_expert": 2.2413465694845924,
+      "spearman_openloop_vs_closedloop": 0.1357279194863825,
+      "spearman_p": 0.0023543522130938547
+    }
+  }
+}

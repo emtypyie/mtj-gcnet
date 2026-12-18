@@ -1,0 +1,16 @@
+gcnet_m110_hw_w8.pt sigma 0.01 chip 77 before    rn 0.0 reads 1: median 6.89e+06 km, 0% < 300k, 0% < 710k
+gcnet_m110_hw_w8.pt sigma 0.01 chip 77 before    rn 0.00025 reads 1: median 6.901e+06 km, 0% < 300k, 0% < 710k
+    chip fine-tune it 25 loss 7.226e-05 val median 1.165e+06 km (best 1.165e+06)
+    chip fine-tune it 50 loss 5.291e-05 val median 5.888e+05 km (best 5.888e+05)
+    chip fine-tune it 75 loss 2.497e-05 val median 6.728e+05 km (best 5.888e+05)
+    chip fine-tune it 100 loss 1.972e-05 val median 5.806e+05 km (best 5.806e+05)
+    chip fine-tune it 125 loss 1.340e-05 val median 4.205e+05 km (best 4.205e+05)
+    chip fine-tune it 150 loss 1.273e-05 val median 2.883e+05 km (best 2.883e+05)
+    chip fine-tune it 175 loss 8.260e-06 val median 2.991e+05 km (best 2.883e+05)
+    chip fine-tune it 200 loss 7.363e-06 val median 3.15e+05 km (best 2.883e+05)
+    chip fine-tune it 225 loss 5.398e-06 val median 2.501e+05 km (best 2.501e+05)
+    chip fine-tune it 250 loss 5.344e-06 val median 2.132e+05 km (best 2.132e+05)
+    chip fine-tune it 275 loss 4.250e-06 val median 1.846e+05 km (best 1.846e+05)
+    chip fine-tune it 300 loss 3.623e-06 val median 2.128e+05 km (best 1.846e+05)
+gcnet_m110_hw_w8.pt sigma 0.01 chip 77 after     rn 0.0 reads 1: median 1.724e+05 km, 94% < 300k, 100% < 710k
+gcnet_m110_hw_w8.pt sigma 0.01 chip 77 after     rn 0.00025 reads 1: median 1.864e+05 km, 90% < 300k, 100% < 710k

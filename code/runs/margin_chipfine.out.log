@@ -1,0 +1,8 @@
+loaded D:\EMTYPYIE\MTJ-Shi\code\runs\big_m110\gcnet_m110_hw_w8.pt -> cuda
+[float ref] median 2.265e+07 km, arrived 0%
+before sigma 0.005 chip 0 reads   1: median 3.688e+06 km, p95 1.05e+07, arrived 0% [15s]
+  s0.005_c0 it  20 loss 2.996e-03 val 3.692e-03 [246s]
+  s0.005_c0 it  30 loss 1.917e-03 val 3.022e-03 [336s]
+after  sigma 0.005 chip 0 reads  16: median 5.003e+06 km, p95 6.34e+06, arrived 0% [9s]
+after  sigma 0.005 chip 0 reads 100: median 5.256e+06 km, p95 5.87e+06, arrived 0% [9s]
+before sigma 0.005 chip 1 reads   1: median 8.273e+06 km, p95 1.87e+07, arrived 0% [9s]

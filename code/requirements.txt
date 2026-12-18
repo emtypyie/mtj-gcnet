@@ -1,0 +1,14 @@
+# Core (install PyTorch first with the right CUDA build: see scripts/setup_windows.ps1 / setup_linux.sh)
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+tqdm>=4.66
+# RQ5 evolutionary fine-tuning (optional until then)
+cma>=3.3
+# Optional cross-check of the nominal trajectory (Linux wheels only, Python >= 3.11):
+# pykep>=3.0
+# Optional cross-check against IBM AIHWKit PCM/RRAM models:
+# aihwkit
+# live viewer MP4 clips (13_live_view.py); without them clips fall back to GIF
+imageio>=2.31
+imageio-ffmpeg>=0.5

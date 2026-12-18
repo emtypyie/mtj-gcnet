@@ -1,0 +1,10 @@
+chip 73 before    98 C hot : median 2.576e+06 km, 0% < 300k
+chip 73 before    98 C comp: median 2.445e+07 km, 0% < 300k
+chip 73 before   100 C hot : median 2.464e+07 km, 0% < 300k
+chip 73 before   102 C hot : median 4.698e+07 km, 0% < 300k
+chip 73 before   102 C comp: median 2.482e+07 km, 0% < 300k
+chip 73 after     98 C hot : median 1.519e+07 km, 0% < 300k
+chip 73 after     98 C comp: median 1.613e+05 km, 100% < 300k
+chip 73 after    100 C hot : median 1.19e+05 km, 100% < 300k
+chip 73 after    102 C hot : median 1.367e+07 km, 0% < 300k
+chip 73 after    102 C comp: median 1.132e+05 km, 100% < 300k

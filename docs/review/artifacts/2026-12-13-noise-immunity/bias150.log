@@ -1,0 +1,18 @@
+before {'n': 100, 'median_km': 53862660.0, 'mean_km': 53874700.0, 'p95_km': 54878832.0, 'pct_under_710k': 0.0, 'pct_arrived': 0.0, 'vel_median_ms': 3139.131591796875}
+    bias-tune it 0 loss 1.402e-01
+    bias-tune it 10 loss 1.774e-02
+    bias-tune it 20 loss 3.620e-03
+    bias-tune it 30 loss 1.113e-03
+    bias-tune it 40 loss 1.015e-03
+    bias-tune it 50 loss 9.893e-04
+    bias-tune it 60 loss 9.472e-04
+    bias-tune it 70 loss 9.212e-04
+    bias-tune it 80 loss 8.658e-04
+    bias-tune it 90 loss 8.445e-04
+    bias-tune it 100 loss 8.185e-04
+    bias-tune it 110 loss 7.764e-04
+    bias-tune it 120 loss 7.539e-04
+    bias-tune it 130 loss 7.253e-04
+    bias-tune it 140 loss 6.958e-04
+time 500.1566095352173
+after {'n': 100, 'median_km': 2596640.5, 'mean_km': 2673659.5, 'p95_km': 3078771.5, 'pct_under_710k': 0.0, 'pct_arrived': 0.0, 'vel_median_ms': 549.3837890625}

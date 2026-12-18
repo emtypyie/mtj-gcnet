@@ -1,0 +1,75 @@
+{
+  "run": "mtest",
+  "model": "net.pt",
+  "margin": 0.882939,
+  "tol_km": 300000.0,
+  "out": "msmoke",
+  "n": 3,
+  "chips": 1,
+  "chip_offset": 0,
+  "open_loop_states": 30,
+  "cal_states": 300,
+  "dt": 0.05,
+  "mode": "zoh",
+  "control_dt": 0.05,
+  "threads": 0,
+  "selftest": false,
+  "tmr": [
+    1.5
+  ],
+  "weight_bits": [
+    12
+  ],
+  "adc_bits": [
+    null
+  ],
+  "dac_bits": [
+    null
+  ],
+  "rows": [
+    32
+  ],
+  "device_sigma": [
+    0.0
+  ],
+  "read_noise": [
+    0.0
+  ],
+  "wer": [
+    0.0
+  ],
+  "wer_ratio": [
+    1.0
+  ],
+  "temp": [
+    25.0
+  ],
+  "encoding": [
+    "differential"
+  ],
+  "programming": [
+    "reset_then_write"
+  ],
+  "subtract_before_adc": [
+    true
+  ],
+  "recalibrate": [
+    false
+  ],
+  "state_map": [
+    "1=P"
+  ],
+  "dac_first": [
+    "cfg"
+  ],
+  "n_reads": [
+    1
+  ],
+  "adc_range": [
+    "layer"
+  ],
+  "digital": [
+    "none"
+  ],
+  "model_path": "D:\\EMTYPYIE\\MTJ-Shi\\code\\runs\\mtest\\net.pt"
+}

@@ -1,0 +1,6 @@
+[time] train bundle delta=0.001 (50000 traj): 1747.0 s
+  kept 50000/50000
+[time] train bundle delta=0.08 (50000 traj): 1894.9 s
+  kept 50000/50000
+[time] eval set delta=0.001 (1000 traj): 29.2 s
+train trajectories 100000, eval 1000 -> D:\EMTYPYIE\MTJ-Shi\code\runs\big

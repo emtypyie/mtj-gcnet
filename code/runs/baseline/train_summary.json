@@ -1,0 +1,9 @@
+{
+  "params": 34307,
+  "device": "cuda",
+  "epochs_run": 416,
+  "seconds": 572.2726631164551,
+  "best_val_loss": 0.0009146145622804761,
+  "eval_open_loop_loss": 4.2920317355310544e-05,
+  "n_pairs": 2000000
+}

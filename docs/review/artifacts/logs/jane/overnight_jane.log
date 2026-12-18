@@ -1,0 +1,116 @@
+== overnight jane start 23:42 in /home/emty/EMTYPYIE/prod/MTJ-Shi/code
+chip 65 start 23:42
+chip 64 start 23:42
+chip 36 start 00:00
+chip 37 start 00:00
+fatal: could not read Username for 'https://github.com': No such device or address
+push failed 00:17 (retry in 30 min)
+scripts/chip_chain.sh: line 19: 22571 Killed                     PYTHONUNBUFFERED=1 $PY "scripts/$script" --chips "$c" "$@" --out "$out" > "$log" 2>&1
+chip 36 exit 137 00:43
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 38 start 00:46
+scripts/chip_chain.sh: line 19: 22570 Killed                     PYTHONUNBUFFERED=1 $PY "scripts/$script" --chips "$c" "$@" --out "$out" > "$log" 2>&1
+chip 37 exit 137 00:46
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+push failed 00:47 (retry in 30 min)
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 39 start 00:49
+chip 65 exit 0 00:50
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 67 start 00:53
+chip 64 exit 0 00:54
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 66 start 00:58
+fatal: could not read Username for 'https://github.com': No such device or address
+push failed 01:27 (retry in 30 min)
+scripts/chip_chain.sh: line 19: 29024 Killed                     PYTHONUNBUFFERED=1 $PY "scripts/$script" --chips "$c" "$@" --out "$out" > "$log" 2>&1
+chip 39 exit 137 01:39
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chain done 01:42
+chip 38 exit 0 01:51
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 67 exit 0 01:53
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chain done 01:54
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 66 exit 0 01:57
+fatal: could not read Username for 'https://github.com': No such device or address
+chain done 01:57
+chip 13 start 01:57
+fatal: could not read Username for 'https://github.com': No such device or address
+push failed 01:57 (retry in 30 min)
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chain done 02:00
+chip 12 start 02:00
+chip 13 exit 0 02:13
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 12 exit 0 02:15
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 15 start 02:15
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 14 start 02:17
+fatal: could not read Username for 'https://github.com': No such device or address
+push failed 02:27 (retry in 30 min)
+chip 15 exit 0 02:30
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chip 14 exit 0 02:33
+fatal: could not read Username for 'https://github.com': No such device or address
+chain done 02:33
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: could not read Username for 'https://github.com': No such device or address
+chain done 02:36

@@ -1,0 +1,70 @@
+
+>>> D:\EMTYPYIE\MTJ-Shi\code\.venv\Scripts\python.exe D:\EMTYPYIE\MTJ-Shi\code\scripts\02_generate_data.py --run baseline --workers 6
+[time] train bundle delta=0.001 (10000 traj): 314.9 s
+  kept 10000/10000
+[time] train bundle delta=0.08 (10000 traj): 358.8 s
+  kept 10000/10000
+[time] eval set delta=0.001 (1000 traj): 37.3 s
+train trajectories 20000, eval 1000 -> D:\EMTYPYIE\MTJ-Shi\code\runs\baseline
+
+>>> D:\EMTYPYIE\MTJ-Shi\code\.venv\Scripts\python.exe D:\EMTYPYIE\MTJ-Shi\code\scripts\03_train.py --run baseline
+params=34307 train=1600000 val=400000 device=cuda lr=8.00e-04
+epoch    0 train 4.474e-01 val 2.724e-01 lr 8.0e-04 t 2s
+epoch   10 train 8.979e-02 val 7.896e-02 lr 8.0e-04 t 16s
+epoch   20 train 3.545e-02 val 3.065e-02 lr 8.0e-04 t 30s
+epoch   30 train 1.985e-02 val 1.676e-02 lr 8.0e-04 t 44s
+epoch   40 train 1.351e-02 val 1.172e-02 lr 8.0e-04 t 59s
+epoch   50 train 1.093e-02 val 9.159e-03 lr 8.0e-04 t 73s
+epoch   60 train 9.150e-03 val 8.107e-03 lr 8.0e-04 t 88s
+epoch   70 train 7.040e-03 val 5.842e-03 lr 8.0e-04 t 102s
+epoch   80 train 6.568e-03 val 5.210e-03 lr 8.0e-04 t 116s
+epoch   90 train 5.740e-03 val 5.374e-03 lr 8.0e-04 t 129s
+epoch  100 train 5.518e-03 val 4.190e-03 lr 8.0e-04 t 144s
+epoch  110 train 4.507e-03 val 3.838e-03 lr 8.0e-04 t 158s
+epoch  120 train 4.256e-03 val 3.627e-03 lr 8.0e-04 t 171s
+epoch  130 train 4.155e-03 val 3.205e-03 lr 8.0e-04 t 185s
+epoch  140 train 3.438e-03 val 3.621e-03 lr 8.0e-04 t 199s
+epoch  150 train 3.003e-03 val 2.333e-03 lr 8.0e-04 t 213s
+epoch  160 train 2.768e-03 val 3.074e-03 lr 8.0e-04 t 227s
+epoch  170 train 2.503e-03 val 2.370e-03 lr 8.0e-04 t 240s
+epoch  180 train 2.390e-03 val 1.987e-03 lr 8.0e-04 t 253s
+epoch  190 train 1.503e-03 val 1.494e-03 lr 8.0e-05 t 267s
+epoch  200 train 1.402e-03 val 1.523e-03 lr 8.0e-05 t 280s
+epoch  210 train 1.330e-03 val 1.322e-03 lr 8.0e-05 t 293s
+epoch  220 train 1.258e-03 val 1.295e-03 lr 8.0e-05 t 306s
+epoch  230 train 1.207e-03 val 1.192e-03 lr 8.0e-05 t 320s
+epoch  240 train 1.157e-03 val 1.173e-03 lr 8.0e-05 t 333s
+epoch  250 train 1.114e-03 val 1.257e-03 lr 8.0e-05 t 347s
+epoch  260 train 1.083e-03 val 1.086e-03 lr 8.0e-05 t 362s
+epoch  270 train 1.050e-03 val 1.050e-03 lr 8.0e-05 t 375s
+epoch  280 train 1.032e-03 val 1.016e-03 lr 8.0e-05 t 388s
+epoch  290 train 9.978e-04 val 1.008e-03 lr 8.0e-05 t 401s
+epoch  300 train 9.355e-04 val 9.455e-04 lr 8.0e-06 t 414s
+epoch  310 train 9.306e-04 val 9.416e-04 lr 8.0e-06 t 428s
+epoch  320 train 9.273e-04 val 9.338e-04 lr 8.0e-06 t 441s
+epoch  330 train 9.218e-04 val 9.308e-04 lr 8.0e-06 t 455s
+epoch  340 train 9.162e-04 val 9.292e-04 lr 8.0e-06 t 469s
+epoch  350 train 9.075e-04 val 9.182e-04 lr 8.0e-07 t 483s
+epoch  360 train 9.069e-04 val 9.174e-04 lr 8.0e-07 t 497s
+epoch  370 train 9.063e-04 val 9.171e-04 lr 8.0e-07 t 511s
+epoch  380 train 9.057e-04 val 9.164e-04 lr 8.0e-07 t 524s
+epoch  390 train 9.052e-04 val 9.155e-04 lr 8.0e-07 t 537s
+epoch  400 train 9.037e-04 val 9.148e-04 lr 8.0e-08 t 550s
+epoch  410 train 9.036e-04 val 9.146e-04 lr 8.0e-08 t 563s
+learning rate exhausted, stopping
+[time] training: 572.3 s
+{'params': 34307, 'device': 'cuda', 'epochs_run': 416, 'seconds': 572.2726631164551, 'best_val_loss': 0.0009146145622804761, 'eval_open_loop_loss': 4.2920317355310544e-05, 'n_pairs': 2000000}
+
+>>> D:\EMTYPYIE\MTJ-Shi\code\.venv\Scripts\python.exe D:\EMTYPYIE\MTJ-Shi\code\scripts\04_fly.py --run baseline --mode continuous
+[time] closed-loop flights (500, continuous, dt=0.01): 17.9 s
+network : {'n': 500, 'diverged': 0, 'pos_err_km_mean': 2189213.5, 'pos_err_km_median': 2197052.75, 'pos_err_km_p95': 3726467.5, 'vel_err_ms_mean': 221.903076171875, 'vel_err_ms_median': 221.05323791503906, 'vel_err_ms_p95': 387.0826721191406, 'seconds': 17.938445806503296, 'device': 'cuda', 'mode': 'continuous', 'dt': 0.01}
+[time] expert flights (integrator check, float64): 19.2 s
+expert  : {'n': 500, 'diverged': 0, 'pos_err_km_mean': 2.711680054436187, 'pos_err_km_median': 2.7116640423257614, 'pos_err_km_p95': 3.124344009584488, 'vel_err_ms_mean': 0.0004773976964012486, 'vel_err_ms_median': 0.0004554347229360809, 'vel_err_ms_p95': 0.0009203991194576227}
+
+>>> D:\EMTYPYIE\MTJ-Shi\code\.venv\Scripts\python.exe D:\EMTYPYIE\MTJ-Shi\code\scripts\04_fly.py --run baseline --mode zoh
+[time] closed-loop flights (500, zoh, dt=0.01): 10.3 s
+network : {'n': 500, 'diverged': 0, 'pos_err_km_mean': 3575698.5, 'pos_err_km_median': 3576077.75, 'pos_err_km_p95': 5183329.5, 'vel_err_ms_mean': 317.9698181152344, 'vel_err_ms_median': 314.9135437011719, 'vel_err_ms_p95': 497.7392578125, 'seconds': 10.328368902206421, 'device': 'cuda', 'mode': 'zoh', 'dt': 0.01}
+[time] expert flights (integrator check, float64): 15.1 s
+expert  : {'n': 500, 'diverged': 0, 'pos_err_km_mean': 2.711680054436187, 'pos_err_km_median': 2.7116640423257614, 'pos_err_km_p95': 3.124344009584488, 'vel_err_ms_mean': 0.0004773976964012486, 'vel_err_ms_median': 0.0004554347229360809, 'vel_err_ms_p95': 0.0009203991194576227}
+
+Done. Results in code/runs/baseline/

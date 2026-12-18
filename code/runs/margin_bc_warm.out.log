@@ -1,0 +1,15 @@
+  epoch    0 val cos 6.464e-04 lr 2.0e-04
+  epoch   25 val cos 1.037e-04 lr 2.0e-04
+  epoch   50 val cos 7.175e-05 lr 2.0e-05
+  epoch   75 val cos 5.887e-05 lr 2.0e-05
+  epoch  100 val cos 5.213e-05 lr 2.0e-05
+  epoch  119 val cos 5.074e-05 lr 2.0e-05
+BC done 1971s val 5.003e-05
+before refinement: val pos mean 2.167e+05 km, median 2.164e+05 km, vel mean 26.55 m/s
+iter    20 loss 7.761e-07 | val pos mean 8.62e+04 km median 8.584e+04 km | vel mean 18.21 m/s | lr 5.0e-05 | 435s
+iter    40 loss 8.569e-08 | val pos mean 3.023e+04 km median 2.993e+04 km | vel mean 5.473 m/s | lr 1.3e-05 | 903s
+iter    60 loss 2.102e-08 | val pos mean 1.556e+04 km median 1.4e+04 km | vel mean 2.274 m/s | lr 1.6e-06 | 1426s
+iter    80 loss 1.424e-08 | val pos mean 1.119e+04 km median 9277 km | vel mean 2.389 m/s | lr 7.8e-07 | 1711s
+iter   100 loss 1.454e-08 | val pos mean 1.071e+04 km median 8946 km | vel mean 2.415 m/s | lr 3.6e-16 | 2272s
+learning rate exhausted, stopping
+refine done 2277s eval {'n': 500, 'diverged': 0, 'pos_median': 9260.49609375, 'pos_mean': 10825.564453125, 'pos_p95': 21123.85546875, 'vel_median': 2.2520534992218018, 'vel_mean': 2.5212273597717285, 'pct_arrived': 1.0, 'tol_km': 300000.0}

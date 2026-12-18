@@ -1,0 +1,32 @@
+== overnight codespace start 23:43 in /workspaces/MTJ-Shi/code
+chip 27 start 23:44
+chip 26 start 23:44
+error: gpg failed to sign the data:
+[GNUPG:] BEGIN_SIGNING
+2026/12/15 18:43:55 error signing commit: error signing commit: error making request: 403 | Author is invalid, error making request: 403 | Author is invalid
+
+fatal: failed to write commit object
+push failed 00:13 (retry in 30 min)
+chip 26 exit 0 00:20
+chip 27 exit 0 00:20
+chip 26 pushed
+chip 28 start 00:20
+chip 27 pushed
+chip 29 start 00:20
+push ok 00:44
+chip 28 exit 0 00:57
+chip 29 exit 0 00:57
+chip 28 pushed
+chip 30 start 00:57
+To https://github.com/emtypyie/MTJ-Shi
+ ! [remote rejected] main -> main (cannot lock ref 'refs/heads/main': is at 2e416dc1e2258f845b26fd4a88f8e04e35f15e75 but expected 804b35d835c817ebc679256e1b5c019af0e3ccdc)
+error: failed to push some refs to 'https://github.com/emtypyie/MTJ-Shi'
+chip 29 pushed
+chip 31 start 00:58
+push ok 01:14
+chip 30 exit 0 01:34
+chip 30 pushed
+chip 32 start 01:34
+chip 31 exit 0 01:34
+chip 31 pushed
+chip 33 start 01:34

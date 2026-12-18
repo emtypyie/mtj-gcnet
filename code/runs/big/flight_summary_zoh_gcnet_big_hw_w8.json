@@ -1,0 +1,25 @@
+{
+  "n": 500,
+  "diverged": 0,
+  "pos_err_km_mean": 62629340.0,
+  "pos_err_km_median": 62651728.0,
+  "pos_err_km_p95": 63681608.0,
+  "vel_err_ms_mean": 3278.30029296875,
+  "vel_err_ms_median": 3280.709716796875,
+  "vel_err_ms_p95": 3406.68994140625,
+  "seconds": 13.826634883880615,
+  "device": "cuda",
+  "mode": "zoh",
+  "dt": 0.01,
+  "expert_check": {
+    "n": 500,
+    "diverged": 0,
+    "pos_err_km_mean": 2.711680054436187,
+    "pos_err_km_median": 2.7116640423257614,
+    "pos_err_km_p95": 3.124344009584488,
+    "vel_err_ms_mean": 0.0004773976964012486,
+    "vel_err_ms_median": 0.0004554347229360809,
+    "vel_err_ms_p95": 0.0009203991194576227
+  },
+  "model": "gcnet_big_hw_w8.pt"
+}

@@ -1,0 +1,58 @@
+{
+  "arm": "1.10",
+  "device": "cuda",
+  "bc_seconds": 605.9376845359802,
+  "bc_val": 5.585379039985128e-05,
+  "refine_seconds": 1477.1872563362122,
+  "refine_cfg": {
+    "pool": "narrow",
+    "mode": "zoh",
+    "dt": 0.05,
+    "iterations": 300,
+    "batch_flights": 256,
+    "optimizer": "linesearch",
+    "ls_step0": 0.0001,
+    "lr": 3e-07,
+    "plateau_patience": 5,
+    "plateau_factor": 0.3,
+    "min_lr": 1e-07,
+    "grad_clip": 1.0,
+    "w_pos": 1.0,
+    "w_vel": 1.0,
+    "n_val": 200,
+    "val_every": 20,
+    "float64": false,
+    "seed": 2
+  },
+  "val_before": [
+    0.0,
+    NaN,
+    300109.59375,
+    299828.34375,
+    35.515968322753906,
+    3e-07,
+    0.0
+  ],
+  "val_last": [
+    100.0,
+    3.1191767391192116e-08,
+    16547.1328125,
+    14179.0537109375,
+    3.601979970932007,
+    9.5367431640625e-11,
+    1475.3666551113129
+  ],
+  "n_pool": 50000,
+  "threads": 1,
+  "eval": {
+    "n": 500,
+    "diverged": 0,
+    "pos_median": 13576.2890625,
+    "pos_mean": 16077.265625,
+    "pos_p95": 32301.056640625,
+    "vel_median": 3.0867676734924316,
+    "vel_mean": 3.602212905883789,
+    "pct_arrived": 1.0,
+    "tol_km": 300000.0
+  }
+}

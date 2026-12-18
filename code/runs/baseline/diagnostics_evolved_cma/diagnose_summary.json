@@ -1,0 +1,31 @@
+{
+  "run": "baseline",
+  "model": "gcnet_evolved_cma.pt",
+  "n": 500,
+  "dt": 0.01,
+  "control_dt": 0.05,
+  "open_loop_mean": 9.477863932261243e-05,
+  "open_loop_median": 9.366362792206928e-05,
+  "modes": {
+    "zoh": {
+      "n": 500,
+      "diverged": 0,
+      "pos_err_km_mean": 674861.875,
+      "pos_err_km_median": 590837.4375,
+      "pos_err_km_p95": 1578807.5,
+      "vel_err_ms_mean": 70.93717193603516,
+      "vel_err_ms_median": 60.87907028198242,
+      "vel_err_ms_p95": 164.1751251220703,
+      "seconds": 13.671097993850708,
+      "closest_km_median": 147776.83192139643,
+      "closest_km_p95": 1252900.154753549,
+      "frac_near_target": 0.022,
+      "nn_expert_median": 0.0025887069644528983,
+      "nn_flown_median": 0.005288820886712835,
+      "nn_flown_p95": 0.010654289486849787,
+      "nn_flown_over_expert": 2.0430357546593085,
+      "spearman_openloop_vs_closedloop": 0.01992795505971697,
+      "spearman_p": 0.6566583762731736
+    }
+  }
+}

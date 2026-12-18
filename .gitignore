@@ -1,0 +1,7 @@
+code/.venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+code/runs/big/data_train.npz
+code/runs/big_m110/data_train.npz

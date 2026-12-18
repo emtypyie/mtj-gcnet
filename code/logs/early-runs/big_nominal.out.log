@@ -1,0 +1,20 @@
+nominal T = 5.3922 yr (nd 33.8794)  |  paper T = 4.62 yr  -> not directly comparable
+
+[1] single nominal trajectory, dt 0.010
+checkpoint               mode           pos_mean_km  pos_median_km       vel_ms
+gcnet_ideal.pt           zoh              1536861.8      1536861.8        117.5
+gcnet_ideal.pt           continuous        184717.7       184717.7         15.6
+gcnet_refined.pt         zoh                50447.7        50447.7          4.3
+gcnet_refined.pt         continuous       1469945.9      1469945.9        141.1
+gcnet_refined2.pt        zoh                24193.3        24193.3          2.1
+gcnet_refined2.pt        continuous       1491328.6      1491328.6        138.7
+
+[2] refine the BC net on this single trajectory only (batch 1, pool = 1 start)
+before refinement: val pos mean 1.537e+06 km, median 1.537e+06 km, vel mean 117.5 m/s
+single-traj refinement: iter 0  pos 1536862 -> 1536862 km (median 1536862 -> 1536862), vel 117.5 -> 117.5 m/s
+saved D:\EMTYPYIE\MTJ-Shi\code\runs\big\gcnet_refined_singletraj.pt
+
+after single-traj refinement:
+checkpoint               mode           pos_mean_km  pos_median_km       vel_ms
+singletraj               zoh              1536861.8      1536861.8        117.5
+singletraj               continuous        184717.7       184717.7         15.6

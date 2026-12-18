@@ -1,0 +1,19 @@
+device=cuda pool=narrow (50021 start states) cfg={'pool': 'narrow', 'mode': 'zoh', 'dt': 0.01, 'iterations': 300, 'batch_flights': 256, 'optimizer': 'adam', 'ls_step0': 0.0001, 'lr': 3e-07, 'plateau_patience': 5, 'plateau_factor': 0.3, 'min_lr': 1e-07, 'grad_clip': 1.0, 'w_pos': 1.0, 'w_vel': 1.0, 'n_val': 500, 'val_every': 20, 'float64': False, 'seed': 0}
+before refinement: val pos mean 1.638e+05 km, median 1.487e+05 km, vel mean 14.82 m/s
+iter    20 loss 1.383e-04 | val pos mean 1.703e+05 km median 1.459e+05 km | vel mean 17.25 m/s | lr 3.0e-07 | 816s
+iter    40 loss 2.239e-06 | val pos mean 1.623e+05 km median 1.458e+05 km | vel mean 14.12 m/s | lr 3.0e-07 | 1412s
+iter    60 loss 2.433e-06 | val pos mean 1.642e+05 km median 1.453e+05 km | vel mean 13.74 m/s | lr 3.0e-07 | 1997s
+iter    80 loss 2.086e-06 | val pos mean 1.668e+05 km median 1.42e+05 km | vel mean 15.95 m/s | lr 3.0e-07 | 2680s
+iter   100 loss 2.225e-06 | val pos mean 1.616e+05 km median 1.459e+05 km | vel mean 13.76 m/s | lr 3.0e-07 | 3396s
+iter   120 loss 2.190e-06 | val pos mean 1.594e+05 km median 1.43e+05 km | vel mean 13.9 m/s | lr 3.0e-07 | 4161s
+iter   140 loss 2.216e-06 | val pos mean 1.616e+05 km median 1.418e+05 km | vel mean 13.74 m/s | lr 3.0e-07 | 4890s
+iter   160 loss 1.879e-06 | val pos mean 1.588e+05 km median 1.428e+05 km | vel mean 13.81 m/s | lr 3.0e-07 | 5620s
+iter   180 loss 1.770e-06 | val pos mean 1.575e+05 km median 1.439e+05 km | vel mean 13.96 m/s | lr 3.0e-07 | 6307s
+iter   200 loss 2.144e-06 | val pos mean 1.629e+05 km median 1.441e+05 km | vel mean 13.62 m/s | lr 3.0e-07 | 6875s
+iter   220 loss 2.003e-06 | val pos mean 1.599e+05 km median 1.409e+05 km | vel mean 14.64 m/s | lr 3.0e-07 | 7301s
+iter   240 loss 1.981e-06 | val pos mean 1.582e+05 km median 1.38e+05 km | vel mean 14.22 m/s | lr 3.0e-07 | 8045s
+iter   260 loss 2.078e-06 | val pos mean 1.571e+05 km median 1.408e+05 km | vel mean 13.85 m/s | lr 3.0e-07 | 8723s
+iter   280 loss 2.534e-06 | val pos mean 1.604e+05 km median 1.413e+05 km | vel mean 13.5 m/s | lr 3.0e-07 | 9361s
+iter   300 loss 2.000e-06 | val pos mean 1.593e+05 km median 1.419e+05 km | vel mean 14.51 m/s | lr 3.0e-07 | 9878s
+[time] refinement: 9889.1 s
+saved gcnet_refined2.pt; best val pos mean 1.571e+05 km at iter 260

@@ -1,0 +1,67 @@
+device=cuda init=gcnet_refined2.pt cfg={'method': 'cma-es', 'target': 'biases+output', 'popsize': 32, 'generations': 200, 'sigma0': 5e-06, 'n_fitness_flights': 64, 'n_val': 500, 'val_every': 10, 'dt': 0.05, 'mode': 'zoh', 'pool': 'narrow', 'w_pos': 1.0, 'w_vel': 1.0, 'es_lr': 3e-07, 'seed': 0}
+pool narrow: 10006 start states
+batched-policy vs GCNet max|diff| = 1.125e-06
+cma-es over 771 params (target 'biases+output'), popsize 32
+gen 0: val mean 6.44e+05 km, median 5.063e+05 km
+gen 5: fit_min 3.608e-05 (best val so far 6.44e+05 km) 9s
+gen 10 [mean] fit_min 3.464e-05 | val mean 6.455e+05 median 5.027e+05 km vel 67.6 m/s | 19s
+gen 10 [best] fit_min 3.464e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 21s
+gen 15: fit_min 3.379e-05 (best val so far 6.44e+05 km) 30s
+gen 20 [mean] fit_min 3.761e-05 | val mean 6.478e+05 median 5.136e+05 km vel 68.3 m/s | 40s
+gen 20 [best] fit_min 3.761e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 42s
+gen 25: fit_min 3.364e-05 (best val so far 6.44e+05 km) 50s
+gen 30 [mean] fit_min 3.602e-05 | val mean 6.441e+05 median 5.017e+05 km vel 67.5 m/s | 61s
+gen 30 [best] fit_min 3.602e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 62s
+gen 35: fit_min 2.729e-05 (best val so far 6.44e+05 km) 71s
+gen 40 [mean] fit_min 3.388e-05 | val mean 6.439e+05 median 5.115e+05 km vel 67.7 m/s | 82s
+gen 40 [best] fit_min 3.388e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 83s
+gen 45: fit_min 3.428e-05 (best val so far 6.439e+05 km) 93s
+gen 50 [mean] fit_min 3.917e-05 | val mean 6.455e+05 median 5.124e+05 km vel 68 m/s | 103s
+gen 50 [best] fit_min 3.917e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 105s
+gen 55: fit_min 3.396e-05 (best val so far 6.439e+05 km) 114s
+gen 60 [mean] fit_min 3.773e-05 | val mean 6.435e+05 median 5.139e+05 km vel 67.6 m/s | 125s
+gen 60 [best] fit_min 3.773e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 126s
+gen 65: fit_min 3.668e-05 (best val so far 6.435e+05 km) 135s
+gen 70 [mean] fit_min 3.064e-05 | val mean 6.444e+05 median 5.088e+05 km vel 67.7 m/s | 146s
+gen 70 [best] fit_min 3.064e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 148s
+gen 75: fit_min 4.135e-05 (best val so far 6.435e+05 km) 157s
+gen 80 [mean] fit_min 4.134e-05 | val mean 6.451e+05 median 4.98e+05 km vel 67.5 m/s | 167s
+gen 80 [best] fit_min 4.134e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 169s
+gen 85: fit_min 4.263e-05 (best val so far 6.435e+05 km) 178s
+gen 90 [mean] fit_min 3.833e-05 | val mean 6.447e+05 median 5.088e+05 km vel 67.4 m/s | 188s
+gen 90 [best] fit_min 3.833e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 190s
+gen 95: fit_min 3.478e-05 (best val so far 6.435e+05 km) 199s
+gen 100 [mean] fit_min 4.334e-05 | val mean 6.515e+05 median 4.889e+05 km vel 67.7 m/s | 210s
+gen 100 [best] fit_min 4.334e-05 | val mean 6.45e+05 median 5.152e+05 km vel 68.8 m/s | 211s
+gen 105: fit_min 4.452e-05 (best val so far 6.435e+05 km) 220s
+gen 110 [mean] fit_min 4.129e-05 | val mean 6.479e+05 median 5.06e+05 km vel 67.5 m/s | 231s
+gen 110 [best] fit_min 4.129e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 232s
+gen 115: fit_min 3.379e-05 (best val so far 6.435e+05 km) 241s
+gen 120 [mean] fit_min 3.661e-05 | val mean 6.542e+05 median 4.922e+05 km vel 68 m/s | 252s
+gen 120 [best] fit_min 3.661e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 253s
+gen 125: fit_min 3.249e-05 (best val so far 6.435e+05 km) 262s
+gen 130 [mean] fit_min 3.369e-05 | val mean 6.443e+05 median 4.95e+05 km vel 67.4 m/s | 273s
+gen 130 [best] fit_min 3.369e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 274s
+gen 135: fit_min 3.846e-05 (best val so far 6.435e+05 km) 283s
+gen 140 [mean] fit_min 4.537e-05 | val mean 6.495e+05 median 4.93e+05 km vel 67.6 m/s | 294s
+gen 140 [best] fit_min 4.537e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 295s
+gen 145: fit_min 3.081e-05 (best val so far 6.435e+05 km) 304s
+gen 150 [mean] fit_min 4.918e-05 | val mean 6.474e+05 median 5.025e+05 km vel 67.3 m/s | 314s
+gen 150 [best] fit_min 4.918e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 316s
+gen 155: fit_min 3.951e-05 (best val so far 6.435e+05 km) 325s
+gen 160 [mean] fit_min 3.677e-05 | val mean 6.459e+05 median 5.014e+05 km vel 67.3 m/s | 335s
+gen 160 [best] fit_min 3.677e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 337s
+gen 165: fit_min 4.138e-05 (best val so far 6.435e+05 km) 346s
+gen 170 [mean] fit_min 4.23e-05 | val mean 6.442e+05 median 4.987e+05 km vel 67.2 m/s | 357s
+gen 170 [best] fit_min 4.23e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 358s
+gen 175: fit_min 3.077e-05 (best val so far 6.435e+05 km) 367s
+gen 180 [mean] fit_min 3.121e-05 | val mean 6.443e+05 median 4.958e+05 km vel 67.2 m/s | 378s
+gen 180 [best] fit_min 3.121e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 379s
+gen 185: fit_min 3.796e-05 (best val so far 6.435e+05 km) 388s
+gen 190 [mean] fit_min 3.375e-05 | val mean 6.439e+05 median 4.962e+05 km vel 67.2 m/s | 398s
+gen 190 [best] fit_min 3.375e-05 | val mean 6.435e+05 median 5.06e+05 km vel 67.3 m/s | 400s
+gen 195: fit_min 4.198e-05 (best val so far 6.435e+05 km) 408s
+gen 200 [mean] fit_min 3.825e-05 | val mean 6.451e+05 median 5.041e+05 km vel 67.2 m/s | 418s
+gen 200 [best] fit_min 3.825e-05 | val mean 6.453e+05 median 5.092e+05 km vel 67.4 m/s | 420s
+[time] evolve: 423.5 s
+saved gcnet_evolved_cma.pt; best val pos mean 6.435e+05 km at gen 60

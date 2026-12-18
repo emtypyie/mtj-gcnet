@@ -1,0 +1,35 @@
+{
+  "seconds": 11119.835573673248,
+  "device": "cuda",
+  "config": {
+    "pool": "narrow",
+    "mode": "zoh",
+    "dt": 0.01,
+    "iterations": 300,
+    "batch_flights": 256,
+    "optimizer": "adam",
+    "ls_step0": 0.0001,
+    "lr": 3e-07,
+    "plateau_patience": 5,
+    "plateau_factor": 0.3,
+    "min_lr": 1e-07,
+    "grad_clip": 1.0,
+    "w_pos": 1.0,
+    "w_vel": 1.0,
+    "n_val": 500,
+    "val_every": 20,
+    "float64": false,
+    "seed": 0
+  },
+  "before": {
+    "pos_km_mean": 718933.375,
+    "pos_km_median": 602814.3125,
+    "vel_ms_mean": 77.14093017578125
+  },
+  "best": {
+    "iter": 280.0,
+    "pos_km_mean": 645870.0625,
+    "pos_km_median": 504955.8125,
+    "vel_ms_mean": 67.806396484375
+  }
+}

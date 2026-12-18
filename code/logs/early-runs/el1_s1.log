@@ -1,0 +1,86 @@
+﻿=== E-L1 seed1 start 2026-12-14T20:48:09.7291874+05:30 ===
+  epoch    0 val cos 6.487e-04 lr 2.0e-04
+  epoch   25 val cos 1.074e-04 lr 2.0e-04
+  epoch   50 val cos 8.671e-05 lr 2.0e-04
+  epoch   75 val cos 6.757e-05 lr 2.0e-04
+  epoch   79 val cos 7.096e-05 lr 2.0e-04
+BC done 1369s val 6.757e-05
+before refinement: val pos mean 4.179e+05 km, median 4.18e+05 km, vel mean 33.86 m/s
+iter    20 loss 1.799e-06 | val pos mean 1.609e+05 km median 1.61e+05 km | vel mean 20.42 m/s | lr 5.0e-05 | 373s
+iter    40 loss 2.377e-07 | val pos mean 5.346e+04 km median 5.369e+04 km | vel mean 8.034 m/s | lr 1.3e-05 | 760s
+iter    60 loss 8.393e-08 | val pos mean 3.182e+04 km median 3.063e+04 km | vel mean 4.195 m/s | lr 6.3e-06 | 1158s
+iter    80 loss 5.461e-08 | val pos mean 1.994e+04 km median 1.738e+04 km | vel mean 4.556 m/s | lr 7.8e-07 | 1592s
+iter   100 loss 5.492e-08 | val pos mean 2.159e+04 km median 1.908e+04 km | vel mean 4.159 m/s | lr 1.2e-08 | 2001s
+learning rate exhausted, stopping
+refine done 2006s eval {'n': 500, 'diverged': 0, 'pos_median': 17787.11328125, 'pos_mean': 20097.59375, 'pos_p95': 41314.25, 'vel_median': 3.9167909622192383, 'vel_mean': 4.545812606811523, 'pct_arrived': 1.0, 'tol_km': 300000.0}
+=== BC+refine rc=0 2026-12-14T21:44:53.1461383+05:30 ===
+before refinement: val pos mean 1.99e+04 km, median 1.651e+04 km, vel mean 4.62 m/s
+iter    20 loss 6.774e-08 | val pos mean 3.101e+04 km median 3.011e+04 km | vel mean 3.734 m/s | lr 3.0e-07 | 850s
+iter    40 loss 5.552e-08 | val pos mean 1.997e+04 km median 1.787e+04 km | vel mean 3.929 m/s | lr 3.0e-07 | 1543s
+iter    60 loss 4.934e-08 | val pos mean 1.799e+04 km median 1.52e+04 km | vel mean 4.034 m/s | lr 3.0e-07 | 2233s
+iter    80 loss 4.074e-08 | val pos mean 1.699e+04 km median 1.467e+04 km | vel mean 3.908 m/s | lr 3.0e-07 | 2871s
+iter   100 loss 3.884e-08 | val pos mean 1.552e+04 km median 1.296e+04 km | vel mean 3.944 m/s | lr 3.0e-07 | 3592s
+iter   120 loss 4.473e-08 | val pos mean 1.424e+04 km median 1.226e+04 km | vel mean 4.077 m/s | lr 3.0e-07 | 4812s
+iter   140 loss 4.088e-08 | val pos mean 1.509e+04 km median 1.302e+04 km | vel mean 3.56 m/s | lr 3.0e-07 | 5703s
+iter   150 loss 3.149e-08 | val pos mean 1.4e+04 km median 1.174e+04 km | vel mean 3.609 m/s | lr 3.0e-07 | 6076s
+polish done 6110s eval {'n': 500, 'diverged': 0, 'pos_median': 12728.50390625, 'pos_mean': 14207.1923828125, 'pos_p95': 31373.97265625, 'vel_median': 3.0868771076202393, 'vel_mean': 3.664858341217041, 'pct_arrived': 1.0, 'tol_km': 300000.0}
+=== polish rc=0 2026-12-14T23:26:54.6178059+05:30 ===
+device=cuda init=runs\cloud_margin\arm1.10_warm_s1\polished.pt pool=50000 args={'run': 'big_m110', 'init': 'runs\\cloud_margin\\arm1.10_warm_s1\\polished.pt', 'out': 'gcnet_m110_hw_w8_s1.pt', 'margin': 0.882939, 'weight_bits': 8, 'dac_bits': None, 'dac_first': 'same', 'tmr': 1.5, 'device_sigma': 0.0, 'standin': 'fast', 'adc_bits': 9, 'read_noise': 0.01, 'rows': 32, 'adc_range': 'layer', 'n_reads': 1, 'digital': 'none', 'weight_decay': 0.0, 'train_wer': 0.0, 'recal_every': 20, 'cal_states': 8000, 'iterations': 300, 'batch_flights': 256, 'lr': 3e-06, 'min_lr': 1e-08, 'patience': 5, 'grad_clip': 1.0, 'dt': 0.05, 'control_dt': 0.05, 'n_val': 200, 'val_chips': 2, 'val_every': 10, 'seed': 1, 'device': None, 'threads': 0, 'live_every': 0, 'live_keep': False}
+before: chip val pos mean 3.543e+07 km, median 3.543e+07 km, vel mean 1946 m/s
+iter    10 loss 2.386e-02 | chip val mean 2.026e+07 km median 2.025e+07 km | vel 1920 m/s | lr 3.0e-06 | 102s
+iter    20 loss 3.083e-03 | chip val mean 5.31e+06 km median 5.307e+06 km | vel 900.9 m/s | lr 3.0e-06 | 190s
+iter    30 loss 1.955e-04 | chip val mean 9.037e+05 km median 8.985e+05 km | vel 410.3 m/s | lr 3.0e-06 | 245s
+iter    40 loss 2.027e-04 | chip val mean 6.997e+05 km median 6.949e+05 km | vel 400.2 m/s | lr 3.0e-06 | 316s
+iter    50 loss 1.452e-04 | chip val mean 1.652e+06 km median 1.652e+06 km | vel 123.7 m/s | lr 3.0e-06 | 372s
+iter    60 loss 1.262e-04 | chip val mean 1.539e+06 km median 1.538e+06 km | vel 119.4 m/s | lr 3.0e-06 | 421s
+iter    70 loss 7.947e-05 | chip val mean 1.113e+06 km median 1.112e+06 km | vel 106.2 m/s | lr 3.0e-06 | 472s
+iter    80 loss 5.084e-05 | chip val mean 8.869e+05 km median 8.864e+05 km | vel 114.2 m/s | lr 3.0e-06 | 530s
+iter    90 loss 2.184e-05 | chip val mean 5.81e+05 km median 5.803e+05 km | vel 72.98 m/s | lr 3.0e-06 | 589s
+iter   100 loss 1.515e-05 | chip val mean 4.765e+05 km median 4.757e+05 km | vel 66.31 m/s | lr 3.0e-06 | 666s
+iter   110 loss 1.037e-05 | chip val mean 3.428e+05 km median 3.422e+05 km | vel 64.95 m/s | lr 3.0e-06 | 741s
+iter   120 loss 6.715e-06 | chip val mean 2.904e+05 km median 2.897e+05 km | vel 51.51 m/s | lr 3.0e-06 | 797s
+iter   130 loss 3.645e-06 | chip val mean 1.945e+05 km median 1.938e+05 km | vel 40.86 m/s | lr 3.0e-06 | 850s
+iter   140 loss 3.288e-06 | chip val mean 1.74e+05 km median 1.743e+05 km | vel 41.04 m/s | lr 3.0e-06 | 901s
+iter   150 loss 3.681e-06 | chip val mean 2.425e+05 km median 2.428e+05 km | vel 29.55 m/s | lr 3.0e-06 | 951s
+iter   160 loss 2.572e-06 | chip val mean 1.903e+05 km median 1.904e+05 km | vel 28.72 m/s | lr 3.0e-06 | 1000s
+iter   170 loss 2.665e-06 | chip val mean 1.842e+05 km median 1.847e+05 km | vel 28.37 m/s | lr 3.0e-06 | 1050s
+iter   180 loss 2.361e-06 | chip val mean 1.809e+05 km median 1.81e+05 km | vel 28.09 m/s | lr 3.0e-06 | 1134s
+iter   190 loss 2.406e-06 | chip val mean 1.893e+05 km median 1.896e+05 km | vel 26.49 m/s | lr 3.0e-06 | 1234s
+iter   200 loss 2.354e-06 | chip val mean 1.261e+05 km median 1.257e+05 km | vel 37.98 m/s | lr 3.0e-06 | 1336s
+iter   210 loss 2.156e-06 | chip val mean 1.352e+05 km median 1.345e+05 km | vel 34.45 m/s | lr 3.0e-06 | 1436s
+iter   220 loss 2.088e-06 | chip val mean 1.216e+05 km median 1.217e+05 km | vel 36.71 m/s | lr 3.0e-06 | 1506s
+iter   230 loss 1.993e-06 | chip val mean 1.674e+05 km median 1.673e+05 km | vel 24.98 m/s | lr 3.0e-06 | 1583s
+iter   240 loss 2.097e-06 | chip val mean 1.137e+05 km median 1.132e+05 km | vel 36.66 m/s | lr 3.0e-06 | 1670s
+iter   250 loss 1.799e-06 | chip val mean 1.598e+05 km median 1.597e+05 km | vel 23.78 m/s | lr 3.0e-06 | 1764s
+iter   260 loss 1.671e-06 | chip val mean 1.531e+05 km median 1.532e+05 km | vel 23.39 m/s | lr 3.0e-06 | 1849s
+iter   270 loss 1.630e-06 | chip val mean 1.488e+05 km median 1.49e+05 km | vel 23.52 m/s | lr 3.0e-06 | 1913s
+iter   280 loss 1.519e-06 | chip val mean 1.332e+05 km median 1.332e+05 km | vel 25.25 m/s | lr 3.0e-06 | 1978s
+iter   290 loss 1.498e-06 | chip val mean 1.316e+05 km median 1.318e+05 km | vel 24.93 m/s | lr 3.0e-06 | 2043s
+iter   300 loss 1.454e-06 | chip val mean 1.304e+05 km median 1.303e+05 km | vel 24.6 m/s | lr 9.0e-07 | 2108s
+[time] chip-aware refinement: 2118.3 s
+saved gcnet_m110_hw_w8_s1.pt; best chip val mean 1.137e+05 km (median 1.132e+05) at iter 240; before 3.543e+07 km
+=== hw_refine rc=0 2026-12-15T00:02:24.6036013+05:30 ===
+[float] median miss 3.47e+07 km, 3.37e+03 m/s, 0% < 300M km, open-loop vs expert 7.78e-03
+[sweep] 2 settings x 10 chips x 100 flights -> D:\EMTYPYIE\MTJ-Shi\code\runs\big_m110\mtj_sweep\rq_m110_s1_ideal_sigma.csv
+[1/2] device_sigma=0.0 chip 0: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [8s]
+[1/2] device_sigma=0.0 chip 1: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [5s]
+[1/2] device_sigma=0.0 chip 2: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [5s]
+[1/2] device_sigma=0.0 chip 3: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [6s]
+[1/2] device_sigma=0.0 chip 4: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [5s]
+[1/2] device_sigma=0.0 chip 5: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [5s]
+[1/2] device_sigma=0.0 chip 6: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [5s]
+[1/2] device_sigma=0.0 chip 7: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [6s]
+[1/2] device_sigma=0.0 chip 8: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [5s]
+[1/2] device_sigma=0.0 chip 9: miss median 1.122e+05 km (p95 1.34e+05), 36.8 m/s, div 0, open-loop 5.08e-03 [5s]
+[2/2] device_sigma=0.005 chip 0: miss median 3.032e+07 km (p95 3.05e+07), 2e+03 m/s, div 0, open-loop 2.26e-02 [8s]
+[2/2] device_sigma=0.005 chip 1: miss median 1.191e+07 km (p95 1.24e+07), 846 m/s, div 0, open-loop 5.32e-03 [6s]
+[2/2] device_sigma=0.005 chip 2: miss median 3.396e+07 km (p95 3.5e+07), 2.9e+03 m/s, div 0, open-loop 1.07e-02 [5s]
+[2/2] device_sigma=0.005 chip 3: miss median 1.688e+07 km (p95 1.7e+07), 2.39e+03 m/s, div 0, open-loop 8.19e-03 [6s]
+[2/2] device_sigma=0.005 chip 4: miss median 1.21e+06 km (p95 1.23e+06), 369 m/s, div 0, open-loop 2.32e-02 [6s]
+[2/2] device_sigma=0.005 chip 5: miss median 5.069e+07 km (p95 5.11e+07), 2.37e+03 m/s, div 0, open-loop 2.81e-02 [6s]
+[2/2] device_sigma=0.005 chip 6: miss median 5.284e+06 km (p95 5.6e+06), 340 m/s, div 0, open-loop 1.01e-02 [6s]
+[2/2] device_sigma=0.005 chip 7: miss median 1.232e+07 km (p95 1.25e+07), 789 m/s, div 0, open-loop 1.80e-02 [6s]
+[2/2] device_sigma=0.005 chip 8: miss median 3.444e+07 km (p95 3.49e+07), 2.11e+03 m/s, div 0, open-loop 1.86e-02 [5s]
+[2/2] device_sigma=0.005 chip 9: miss median 1.284e+07 km (p95 1.35e+07), 910 m/s, div 0, open-loop 3.73e-03 [5s]
+[sweep] done: D:\EMTYPYIE\MTJ-Shi\code\runs\big_m110\mtj_sweep\rq_m110_s1_ideal_sigma.csv
+=== sweep rc=0 2026-12-15T00:04:29.1685628+05:30 ===

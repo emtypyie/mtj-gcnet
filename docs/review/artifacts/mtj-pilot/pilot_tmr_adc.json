@@ -1,0 +1,66 @@
+{
+  "run": "ckpt",
+  "model": "gcnet_refined2.pt",
+  "out": "pilot_tmr_adc",
+  "n": 50,
+  "chips": 2,
+  "chip_offset": 0,
+  "open_loop_states": 4000,
+  "cal_states": 8000,
+  "dt": 0.01,
+  "mode": "zoh",
+  "control_dt": 0.05,
+  "threads": 0,
+  "selftest": false,
+  "tmr": [
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "adc_bits": [
+    5,
+    7,
+    9
+  ],
+  "dac_bits": [
+    7
+  ],
+  "rows": [
+    32
+  ],
+  "device_sigma": [
+    0.05
+  ],
+  "read_noise": [
+    0.01
+  ],
+  "wer": [
+    0.0
+  ],
+  "wer_ratio": [
+    1.0
+  ],
+  "temp": [
+    25.0
+  ],
+  "encoding": [
+    "differential"
+  ],
+  "programming": [
+    "reset_then_write"
+  ],
+  "subtract_before_adc": [
+    true
+  ],
+  "recalibrate": [
+    false
+  ],
+  "state_map": [
+    "1=P"
+  ],
+  "dac_first": [
+    "cfg"
+  ],
+  "model_path": "/home/user/mtj/code/runs/ckpt/gcnet_refined2.pt"
+}
