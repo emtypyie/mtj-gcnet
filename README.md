@@ -1,47 +1,55 @@
 # mtj-gcnet
 
-Code and data for the paper **"Closed-Loop Evaluation of Neural Spacecraft Guidance on Non-Ideal MTJ Crossbar Hardware"**.
+**Closed-Loop Evaluation of Neural Spacecraft Guidance on Non-Ideal MTJ Crossbar Hardware**
 
 Subhadeep Das (emtypyie) · me@emtypyie.in · https://emtypyie.in · ORCID [0009-0008-8412-6239](https://orcid.org/0009-0008-8412-6239)
 
-This repo has the code, raw data, trained weights, logs and paper draft for my study of what happens when a spacecraft guidance network runs on a simulated magnetic tunnel junction (MTJ) crossbar chip and has to actually fly the transfer. Everything here is simulation. No hardware was built.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25371392.svg)](https://doi.org/10.5281/zenodo.25371392)
+
+Paper: preprint on Zenodo, [doi:10.5281/zenodo.25371392](https://doi.org/10.5281/zenodo.25371392). Local copy: [`docs/paper/paper-v1.2.pdf`](docs/paper/paper-v1.2.pdf) (LaTeX source in [`docs/paper/latex/`](docs/paper/latex/))
+
+---
+
+A small neural network can fly a spacecraft. It reads the state and outputs a thrust direction. People have proposed running these guidance networks on analog in-memory chips, but they only checked each output against the optimal one (open-loop). I put the network's weights on a simulated magnetic tunnel junction (MTJ) crossbar and flew the whole 5-year low-thrust transfer with the chip in the loop.
+
+**Headline result:** a plain 8-bit MTJ chip misses the target by tens of millions of km, even though its per-step error looks tiny. With a time margin, chip-aware training and a one-time per-chip calibration, chips with 0.5% cell spread deliver **95–100% of flights** to within 300,000 km of the target.
+
+Everything here is simulation. No hardware was built.
+
+![Top view of 100 flights on one simulated chip](docs/paper/figures/trajectory-topview.png)
+
+*100 held-out flights on one simulated chip with 0.5% cell spread. Blue arrived, red missed. Without calibration every flight misses, and after calibration all of them arrive. Read noise and an uncorrected 5 °C temperature change break it again.*
 
 ## What I found
 
-Earlier work put guidance and control networks (G&CNETs) on simulated analog in-memory hardware but only checked them open-loop, by comparing each thrust command with the optimal one. I flew the whole low-thrust transfer instead, with the 34,307-parameter network's weights stored in a simulated MTJ crossbar (bit-sliced binary cells, finite DAC/ADC resolution, cell-to-cell spread, read noise, temperature drift and directional write errors). A flight counts as arriving if it ends within 300,000 km of the target. Open-loop error does not predict where a single flight ends up (per-flight Spearman between −0.02 and 0.14), even though it does rank whole hardware settings. An ideal 8-bit chip already pushes the median miss from about 101,000 km to 72 million km. For write errors, the number of flipped cells and their bit position matter, and the flip direction does not make things worse. Extra write protection on the top bit slices recovers much of the loss. To make an 8-bit chip fly, I combined a 10% time margin, training with the chip's rounding in the loop, and a one-time calibration of each chip against its measured cells. At 0.5% cell spread, calibrated chips deliver 95–100% of flights without read noise and 79–94% with 0.05% read noise, depending on the training seed. With a 14-bit DAC and 12-bit ADC this becomes 91–98% and 71–87%. Calibrations stored every 5 °C keep 91–99% of flights arriving within ±2.5 °C. It doesn't always work: one of three seeds is weaker, two chips were not rescued, and at 1% spread only 44% of flights arrive. The full write-up is in `docs/paper/draft.md`.
+1. **Open-loop error does not predict mission success.** Per flight, the correlation between open-loop error and final miss is about zero (Spearman −0.02 to 0.14). An ideal 8-bit chip with a median open-loop error of only 2×10⁻⁴ pushes the median miss from 101,000 km to 72 million km. The network needs about 14-bit weights to get close to the software version.
+2. **For write errors, count and bit position matter, direction doesn't.** Directional MTJ write errors (P→AP vs AP→P) are not worse than symmetric ones at the same rate. What decides it is how many cells flip and in which bit slice. Extra write-verify on the top slices recovers most of the loss.
+3. **An 8-bit chip can fly, with a recipe.** A 10% time margin, training with the chip's rounding in the loop, and one calibration per chip against its measured cells. At 0.5% spread, 95–100% of flights arrive without read noise and 79–94% with 0.05% read noise, depending on the training seed (30–32 chips per seed). With a 14-bit DAC and 12-bit ADC this becomes 91–98% and 71–87%.
+4. **Temperature needs handling.** A chip 5 °C away from its calibration point gets 0%. A temperature sensor, a per-layer gain fix and one stored calibration per 5 °C band keep 91–99%.
+5. **Limits.** One of three training seeds is clearly weaker, two chips were not rescued by calibration, and at 1% cell spread only 44% of flights arrive.
 
-One known difference: my nominal transfer time is 5.39 years, while the reference paper (Origer & Izzo, arXiv 2404.16908) reports 4.62 years for the same start state. I checked this and could not find the cause, so all numbers here use 5.39 years and should not be compared directly with that paper (see `docs/review/2026-12-12-nominal-tof-check.md`).
+<p align="center">
+  <img src="docs/paper/figures/p1-weight-bits.png" width="45%" alt="Median miss vs weight bits">
+  <img src="docs/paper/figures/p3-top-slice-protection.png" width="45%" alt="Top-slice write protection">
+</p>
 
-## Folder layout
+*Left: median miss on an ideal chip vs weight precision. Right: protecting the top bit slices against write errors.*
 
-```
-code/
-  gcnet/           the library: dynamics, expert data (BGOE), network, training, Neural-ODE
-                   refinement, closed-loop flights, MTJ crossbar model, write-error model,
-                   time margin, chip-aware training, per-chip calibration
-                   (config.py holds every tunable number)
-  scripts/         numbered command-line steps (01 to 44), plus setup and env-check scripts
-  checkpoints/     trained network weights (.pt), see checkpoints/README.md
-  runs/            raw outputs: expert datasets (.npz), run weights, flight CSVs, MTJ sweep CSVs
-  logs/            run logs from the laptop
-  notebooks/       Colab version of the ideal baseline
-  requirements.txt
-docs/
-  paper/           draft.md (main text), draft-v0.7.docx, key-notes.md, stats.json, figures/
-  review/          dated result notes, figures/, and artifacts/ (the CSV/JSON results that the
-                   paper numbers come from, plus per-machine logs in artifacts/logs/)
-  literature/      literature maps 01-08 and the background notes on the research gap,
-                   error model, study plan and parameter reference (gap-F-reference.md)
-  resistance-map/  the network written out as MTJ cell resistances (ohms), see its README
-```
+![Three training seeds on the same simulator](docs/paper/figures/seed-comparison.png)
 
-The runs were spread over three machines: a Windows laptop with an RTX 4050 ("laptop" / "win-4050"), a Linux desktop with no GPU ("jane") and a GitHub Codespace ("codespace"). File names and logs use these names.
+*All three training seeds; each dot is one simulated chip (100 flights). (A) calibration at 0.5% spread vs read noise, (B) 14-bit DAC / 12-bit ADC, (C) temperature bands, (D) the same six chips for each seed.*
 
-The trained network is also exported as a resistance map, every MTJ cell's resistance in ohms for an ideal chip and a calibrated 0.5%-spread chip: see [`docs/resistance-map/`](docs/resistance-map/README.md).
+## The chip I ended up with
 
-## How to run
+![Proposed MTJ guidance chip](docs/paper/figures/system-diagram.png)
 
-You need Python 3.10–3.13. A GPU helps for training but isn't required. The CUDA toolkit isn't needed, the PyTorch wheel brings its own.
+476,672 binary MTJ cells (R_P = 6 kΩ, TMR 150%), 8-bit weights on differential pairs with 7 bit slices, 14-bit DACs, 12-bit ADCs, a small digital controller, and a calibration loop that runs on the ground and once per 5 °C band. Section VIII of the paper has the full spec with the evidence for each line.
+
+The trained network is also written out as a **resistance map**, with every cell's resistance in ohms for an ideal chip and for a calibrated 0.5%-spread chip. See [`docs/resistance-map/`](docs/resistance-map/README.md). Calibration changed only 1,225 cells (0.26%) to rescue that chip.
+
+## Quick start
+
+You need Python 3.10–3.13. A GPU helps for training but isn't required.
 
 ```bash
 git clone https://github.com/emtypyie/mtj-gcnet.git
@@ -51,49 +59,88 @@ bash scripts/setup_linux.sh && source .venv/bin/activate        # Linux / WSL2
 python scripts/check_env.py                                     # packages, GPU, physics self-test
 ```
 
-Run everything from `code/`. Each script takes `--help`.
-
-| Step | Script | What it does |
-|---|---|---|
-| Baseline | `run_baseline.py --run quick --quick` | ~5 min smoke test of the whole pipeline |
-| | `run_baseline.py --run baseline --workers 8 --refine` | data, training, flights and refinement in one go |
-| 1 | `01_solve_nominal.py` | nominal optimal transfer (optional, a solution ships in `gcnet/nominal_solution.json`) |
-| 2 | `02_generate_data.py` | expert trajectories, generated backwards from the target |
-| 3 | `03_train.py` | behavioural cloning of the 3×128 network |
-| 4 | `04_fly.py` | closed-loop flights, miss distance and velocity error |
-| 5 | `05_refine.py` | Neural-ODE refinement on the final-state error |
-| MTJ | `14_mtj_sweep.py` | fly the network on simulated MTJ chips over a grid of TMR, converter bits, spread, temperature |
-| RQ3 | `16_mtj_errors.py` | directional write errors vs a matched symmetric twin, top-slice protection |
-| Margin | `18_margin_data.py`, `15_hw_refine.py` | time-margin expert data and chip-aware refinement |
-| Calibration | `27_chip_finetune.py`, `33_calib_temp.py` | per-chip calibration, and calibration across temperature |
-| Resistances | `45_export_resistances.py` | writes every cell's resistance for an ideal and a calibrated chip to `docs/resistance-map/` |
-| Paper | `30_paper_stats.py`, `43_seed_comparison.py`, `31_build_paper_docx.py` | statistics and figures from the CSVs in `docs/review/artifacts/`, and the .docx build (needs pandoc) |
-
-Example, from the script headers:
+Rebuild every statistic and figure in the paper from the result CSVs. This takes seconds and needs no large files:
 
 ```bash
-python scripts/14_mtj_sweep.py --run big --tmr 0.5 1 1.5 2 --adc-bits 6 8 --chips 5 --n 100 --out rq2_tmr_adc
-python scripts/16_mtj_errors.py --run big --wer 1e-6 1e-5 --protect-top-slices 0 1 2 3 \
-    --protect-factor 0.0 --twin --chips 100 --n 100 --tol-km 300000 --out rq3_prot
-python scripts/27_chip_finetune.py --net runs/big_m110/gcnet_m110_hw_w8.pt --data big_m110 \
-    --sigma 0.005 --chips 0 1 2 --out runs/big_m110/mtj_sweep/my_calib.csv
-cd .. && python code/scripts/30_paper_stats.py      # rebuilds docs/paper/stats.json and the p*.png figures
+cd .. && python code/scripts/30_paper_stats.py
 ```
 
-The paper statistics only read the CSVs already in `docs/review/artifacts/`, so they run in seconds without any simulation.
+Fly the trained network on simulated MTJ chips, and export a chip as a resistance map. Both need `code/runs/big_m110/data_train.npz` (see [Large files](#large-files)):
+
+```bash
+python scripts/14_mtj_sweep.py --run big_m110 --model gcnet_m110_hw_w8.pt --margin 0.882939 \
+    --weight-bits 8 --adc-bits none --dac-bits none --device-sigma 0 0.005 --chips 3 --n 100 --out my_test
+python scripts/45_export_resistances.py --skip-calibrated
+```
+
+Run scripts from `code/`. Each one takes `--help`.
+
+| What | Script |
+|---|---|
+| Whole ideal baseline (data, training, flights, refinement) | `run_baseline.py --run baseline --workers 8 --refine` (`--quick` for a 5-min smoke test) |
+| Nominal transfer, expert data, training, flights, refinement | `01_solve_nominal.py` … `05_refine.py` |
+| Fly on simulated MTJ chips (TMR, converter bits, spread, temperature) | `14_mtj_sweep.py` |
+| Write errors vs a matched symmetric twin, top-slice protection | `16_mtj_errors.py` |
+| Time-margin data and chip-aware training | `18_margin_data.py`, `15_hw_refine.py` |
+| Per-chip calibration, and across temperature | `27_chip_finetune.py`, `33_calib_temp.py` |
+| Resistance map | `45_export_resistances.py` |
+| Paper stats, figures, .docx and LaTeX builds | `30_paper_stats.py`, `43_seed_comparison.py`, `31_build_paper_docx.py`, `32_build_paper_latex.py` |
+
+## What's in the repo
+
+```
+code/
+  gcnet/           the library: dynamics, expert data, network, training, Neural-ODE refinement,
+                   closed-loop flights, MTJ crossbar model, write-error model, time margin,
+                   chip-aware training, per-chip calibration (config.py has every tunable number)
+  scripts/         numbered command-line steps (01-45), setup and env-check scripts
+  checkpoints/     trained network weights (.pt), see checkpoints/README.md
+  runs/            raw outputs: expert data (.npz), run weights, flight CSVs, MTJ sweep CSVs
+  logs/            run logs
+  notebooks/       Colab version of the ideal baseline
+docs/
+  paper/           paper-v1.2.pdf, latex/, draft.md (text source), paper-v1.1.docx, stats.json, figures/
+  resistance-map/  the network as MTJ cell resistances (ohms) for two chips
+  review/          dated result notes, figures, and artifacts/ (the CSV/JSON results behind every
+                   number in the paper, plus per-machine logs)
+  literature/      literature maps and background notes, including the parameter reference
+```
+
+The runs were spread over three machines: a Windows laptop with an RTX 4050 ("laptop" / "win-4050"), a Linux desktop with no GPU ("jane") and a GitHub Codespace ("codespace"). File names and logs use these names.
 
 ## Large files
 
-Three expert datasets are bigger than GitHub's normal file limit:
+Two expert training sets are over GitHub's 100 MB limit and are **not in git**:
 
 | File | Size |
 |---|---|
 | `code/runs/big/data_train.npz` | 564 MB |
 | `code/runs/big_m110/data_train.npz` | 511 MB |
-| `code/runs/baseline/data_train.npz` | 76 MB |
 
-They are stored with Git LFS or attached as release assets (see the Releases page). They can also be regenerated with `02_generate_data.py` / `18_margin_data.py`, which takes a few hours on 8 CPU cores. Everything else, including all weights and result CSVs, is in the repo as normal files.
+You only need them to retrain, re-run chip sweeps or re-run calibration. Regenerate them with `02_generate_data.py` / `18_margin_data.py`, which takes a few hours on 8 CPU cores. Everything else, including all weights and result CSVs, is in the repo.
+
+## Notes
+
+- My nominal transfer time is 5.39 years, while the reference paper (Origer & Izzo, arXiv 2404.16908) reports 4.62 years for the same start state. I checked the constants, dynamics and start state and could not find the cause, so all numbers here use 5.39 years and shouldn't be compared directly with that paper.
+- A flight "arrives" if it ends within 300,000 km of the target. The paper explains why I chose that line.
+- I did this independently as an undergraduate, without institutional supervision or funding.
 
 ## Citing
 
-If you use this, please cite the paper (preprint coming) or link this repo. Questions and corrections are welcome at me@emtypyie.in.
+If you use this, please cite the paper:
+
+> Subhadeep Das, "Closed-Loop Evaluation of Neural Spacecraft Guidance on Non-Ideal MTJ Crossbar Hardware," preprint, Zenodo, 2026. https://doi.org/10.5281/zenodo.25371392
+
+```bibtex
+@misc{das2026closedloop,
+  author    = {Das, Subhadeep},
+  title     = {Closed-Loop Evaluation of Neural Spacecraft Guidance on Non-Ideal {MTJ} Crossbar Hardware},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.25371392},
+  url       = {https://doi.org/10.5281/zenodo.25371392}
+}
+```
+
+Questions and corrections are welcome at me@emtypyie.in.

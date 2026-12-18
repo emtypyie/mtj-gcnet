@@ -149,6 +149,91 @@ S["weight_bits_big_refined2"] = [dict(bits=r.weight_bits, median_km=float(r.pos_
                                       ol_err_median=float(r.ol_err_vs_float_median))
                                  for r in wb.itertuples()]
 
+
+# ================================================================ margin net on calibrated chips (3 seeds)
+# File pools are the verified pools in docs/paper/key-notes.md (same lists as scripts/43_seed_comparison.py).
+import glob
+MCA = os.path.join(ART, "margin-chip-aware")
+
+
+def rd(*patterns):
+    fs = sorted({f for p_ in patterns for f in glob.glob(os.path.join(MCA, p_)) if "PARTIAL" not in f})
+    assert fs, patterns
+    d = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True)
+    keys = [k for k in ("chip", "stage", "read_noise", "temp_c", "arm", "n_reads") if k in d]
+    return d.drop_duplicates(keys)
+
+
+def after(d, rn, n_reads=1):
+    d = d[(d.stage == "after") & np.isclose(d.read_noise, rn)]
+    if "n_reads" in d:
+        d = d[d.n_reads == n_reads]
+    return d.set_index("chip").pct_arrived.astype(float)
+
+
+def pool(v):
+    v = np.asarray(v, float)
+    lo, hi = boot_mean_ci(v) if len(v) > 1 else (v.mean(), v.mean())
+    return dict(n_chips=int(len(v)), mean_pct=round(v.mean(), 1), ci95=[round(lo, 1), round(hi, 1)],
+                chips_ge95=int((v >= 95).sum()), min_pct=round(v.min(), 1))
+
+
+cal = {0: rd("rq_m110_chipfine_005.csv", "rq_m110_chipfine_005_jane.csv", "rq_m110_chipfine_005_cs.csv",
+             "rq_m110_chipfine_005_cloud20.csv", "cs_m110_chipfine_005_c*.csv", "rq_m110_chipfine_005_l_c*.csv"),
+       1: rd("rq_m110_s1_chipfine_005.csv", "rq_m110_s1_chipfine_005_b.csv", "cs_m110_s1_chipfine_005_c*.csv",
+             "rq_m110_s1_chipfine_005_j_c*.csv"),
+       2: rd("rq_m110_s2_chipfine_005_c*.csv", "rq_m110_s2_chipfine_005_j_c*.csv", "rq_m110_s2_chipfine_005_l_c*.csv")}
+d14 = {0: rd("rq_m110_chipfine_005_d14a12_jane*.csv", "rq_m110_chipfine_005_d14a12_laptop_c*.csv"),
+       1: rd("rq_m110_s1_chipfine_005_d14a12.csv", "rq_m110_s1_chipfine_005_d14a12_j_c*.csv", "rq_m110_s1_chipfine_005_d14a12_l_c*.csv"),
+       2: rd("rq_m110_s2_chipfine_005_d14a12_c*.csv", "rq_m110_s2_chipfine_005_d14a12_j_c*.csv", "rq_m110_s2_chipfine_005_d14a12_l_c*.csv")}
+band = {0: rd("cloud_m110_calib_band50_rn025.csv", "cloud_m110_calib_band50_rn025_k2.csv", "jane_m110_calib_band50_rn025*.csv"),
+        1: rd("jane_m110_s1_calib_band50_rn025_c*.csv"),
+        2: rd("jane_m110_s2_calib_band50_rn025_c*.csv")}
+
+M = {}
+for sd in (0, 1, 2):
+    before = cal[sd][cal[sd].stage == "before"].pct_arrived.astype(float)
+    r = dict(uncalibrated_rows=int(len(before)), uncalibrated_mean_pct=round(before.mean(), 1))
+    for rn, tag in ((0.0, "rn0"), (0.00025, "rn0025"), (0.0005, "rn005")):
+        v = after(cal[sd], rn)
+        if len(v):
+            r["cal_" + tag] = pool(v)
+            r["cal_" + tag]["worst_chips"] = {int(k): float(x) for k, x in v.nsmallest(2).items()}
+    for rn, tag in ((0.0, "rn0"), (0.0005, "rn005")):
+        r["dac14adc12_" + tag] = pool(after(d14[sd], rn))
+    b = band[sd][band[sd].stage == "after"]
+    for t in (47.5, 50.0, 52.5):
+        arm = "hot" if t == 50.0 else "comp"
+        r[f"band50_{t}C"] = pool(b[(b.temp_c == t) & (b.arm == arm)].pct_arrived)
+    M[f"seed{sd}"] = r
+
+b100 = rd("jane_m110_calib_band100_rn010_c*.csv")
+b100 = b100[b100.stage == "after"]
+M["band100_rn001_seed0"] = {f"{t}C": pool(b100[(b100.temp_c == t) & (b100.arm == ("hot" if t == 100.0 else "comp"))].pct_arrived)
+                            for t in (97.5, 100.0, 102.5)}
+M["band100_rn001_seed0"]["per_chip_100C"] = {int(k): float(v) for k, v in
+                                             b100[(b100.temp_c == 100.0) & (b100.arm == "hot")].set_index("chip").pct_arrived.items()}
+
+conv = {}
+for tag, pats in (("DAC14/ADC12", ("rq_m110_s1_chipfine_005_d14a12_l_c3[23].csv", "rq_m110_s1_chipfine_005_d14a12_j_c3[23].csv")),
+                  ("DAC13/ADC12", ("rq_m110_s1_chipfine_005_d13a12_*_c*.csv",)),
+                  ("DAC12/ADC12", ("rq_m110_s1_chipfine_005_d12a12_*_c*.csv",)),
+                  ("DAC14/ADC10", ("rq_m110_s1_chipfine_005_d14a10_*_c*.csv",))):
+    try:
+        d = rd(*pats)
+    except AssertionError:
+        continue
+    conv[tag] = dict(chips=sorted(int(c) for c in d.chip.unique()), rn0=pool(after(d, 0.0)), rn005=pool(after(d, 0.0005)))
+M["converter_map_seed1"] = conv
+
+ra = rd("rq_m110_s1_chipfine_005_readavg_j_c*.csv")
+M["read_averaging_seed1"] = {f"rn{rn*100:g}pct_{k}reads": pool(after(ra, rn, k))
+                             for rn in (0.001, 0.002) for k in (1, 4, 16)}
+
+s10 = rd("rq_m110_chipfine_010.csv", "rq_m110_chipfine_010_jane.csv", "cs_m110_chipfine_010_c*.csv")
+M["spread1pct_seed0_rn0"] = pool(after(s10, 0.0))
+S["margin_calibrated_chips"] = M
+
 with open(OUT_JSON, "w") as f:
     json.dump(S, f, indent=1, default=float)
 

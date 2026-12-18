@@ -539,5 +539,497 @@
    "ol_err_mean": 8.545368928025709e-07,
    "ol_err_median": 5.960464477539064e-08
   }
- ]
+ ],
+ "margin_calibrated_chips": {
+  "seed0": {
+   "uncalibrated_rows": 98,
+   "uncalibrated_mean_pct": 2.3,
+   "cal_rn0": {
+    "n_chips": 30,
+    "mean_pct": 95.3,
+    "ci95": [
+     90.3,
+     98.9
+    ],
+    "chips_ge95": 24,
+    "min_pct": 37.0,
+    "worst_chips": {
+     "14": 37.00000047683716,
+     "22": 72.00000286102295
+    }
+   },
+   "cal_rn0025": {
+    "n_chips": 18,
+    "mean_pct": 91.5,
+    "ci95": [
+     83.9,
+     96.8
+    ],
+    "chips_ge95": 11,
+    "min_pct": 40.0,
+    "worst_chips": {
+     "14": 40.00000059604645,
+     "22": 76.99999809265137
+    }
+   },
+   "cal_rn005": {
+    "n_chips": 22,
+    "mean_pct": 78.7,
+    "ci95": [
+     74.1,
+     83.0
+    ],
+    "chips_ge95": 0,
+    "min_pct": 51.0,
+    "worst_chips": {
+     "14": 50.99999904632568,
+     "15": 56.99999928474426
+    }
+   },
+   "dac14adc12_rn0": {
+    "n_chips": 20,
+    "mean_pct": 90.8,
+    "ci95": [
+     88.4,
+     93.2
+    ],
+    "chips_ge95": 7,
+    "min_pct": 81.0
+   },
+   "dac14adc12_rn005": {
+    "n_chips": 16,
+    "mean_pct": 71.3,
+    "ci95": [
+     67.6,
+     75.2
+    ],
+    "chips_ge95": 0,
+    "min_pct": 58.0
+   },
+   "band50_47.5C": {
+    "n_chips": 20,
+    "mean_pct": 91.1,
+    "ci95": [
+     86.8,
+     95.0
+    ],
+    "chips_ge95": 9,
+    "min_pct": 70.0
+   },
+   "band50_50.0C": {
+    "n_chips": 20,
+    "mean_pct": 95.3,
+    "ci95": [
+     93.2,
+     97.3
+    ],
+    "chips_ge95": 12,
+    "min_pct": 86.0
+   },
+   "band50_52.5C": {
+    "n_chips": 20,
+    "mean_pct": 95.3,
+    "ci95": [
+     92.0,
+     97.8
+    ],
+    "chips_ge95": 14,
+    "min_pct": 74.0
+   }
+  },
+  "seed1": {
+   "uncalibrated_rows": 92,
+   "uncalibrated_mean_pct": 0.0,
+   "cal_rn0": {
+    "n_chips": 32,
+    "mean_pct": 100.0,
+    "ci95": [
+     99.9,
+     100.0
+    ],
+    "chips_ge95": 32,
+    "min_pct": 99.0,
+    "worst_chips": {
+     "14": 99.00000095367432,
+     "12": 100.0
+    }
+   },
+   "cal_rn0025": {
+    "n_chips": 28,
+    "mean_pct": 99.4,
+    "ci95": [
+     98.6,
+     99.9
+    ],
+    "chips_ge95": 26,
+    "min_pct": 93.0,
+    "worst_chips": {
+     "15": 93.00000071525574,
+     "14": 93.99999976158142
+    }
+   },
+   "cal_rn005": {
+    "n_chips": 32,
+    "mean_pct": 94.1,
+    "ci95": [
+     91.6,
+     96.4
+    ],
+    "chips_ge95": 16,
+    "min_pct": 68.0,
+    "worst_chips": {
+     "15": 68.00000071525574,
+     "12": 80.0000011920929
+    }
+   },
+   "dac14adc12_rn0": {
+    "n_chips": 20,
+    "mean_pct": 97.7,
+    "ci95": [
+     95.4,
+     99.4
+    ],
+    "chips_ge95": 18,
+    "min_pct": 80.0
+   },
+   "dac14adc12_rn005": {
+    "n_chips": 20,
+    "mean_pct": 87.0,
+    "ci95": [
+     81.5,
+     91.6
+    ],
+    "chips_ge95": 4,
+    "min_pct": 54.0
+   },
+   "band50_47.5C": {
+    "n_chips": 16,
+    "mean_pct": 94.5,
+    "ci95": [
+     88.5,
+     98.6
+    ],
+    "chips_ge95": 11,
+    "min_pct": 56.0
+   },
+   "band50_50.0C": {
+    "n_chips": 16,
+    "mean_pct": 98.6,
+    "ci95": [
+     96.9,
+     99.7
+    ],
+    "chips_ge95": 15,
+    "min_pct": 88.0
+   },
+   "band50_52.5C": {
+    "n_chips": 16,
+    "mean_pct": 90.8,
+    "ci95": [
+     82.8,
+     97.3
+    ],
+    "chips_ge95": 11,
+    "min_pct": 53.0
+   }
+  },
+  "seed2": {
+   "uncalibrated_rows": 96,
+   "uncalibrated_mean_pct": 0.2,
+   "cal_rn0": {
+    "n_chips": 32,
+    "mean_pct": 96.8,
+    "ci95": [
+     90.6,
+     100.0
+    ],
+    "chips_ge95": 31,
+    "min_pct": 0.0,
+    "worst_chips": {
+     "32": 0.0,
+     "17": 99.00000095367432
+    }
+   },
+   "cal_rn0025": {
+    "n_chips": 32,
+    "mean_pct": 96.3,
+    "ci95": [
+     90.3,
+     99.7
+    ],
+    "chips_ge95": 29,
+    "min_pct": 10.0,
+    "worst_chips": {
+     "32": 10.000000149011612,
+     "17": 87.00000047683716
+    }
+   },
+   "cal_rn005": {
+    "n_chips": 32,
+    "mean_pct": 90.8,
+    "ci95": [
+     84.8,
+     95.3
+    ],
+    "chips_ge95": 17,
+    "min_pct": 23.0,
+    "worst_chips": {
+     "32": 23.000000417232517,
+     "17": 49.00000095367432
+    }
+   },
+   "dac14adc12_rn0": {
+    "n_chips": 22,
+    "mean_pct": 95.4,
+    "ci95": [
+     93.0,
+     97.4
+    ],
+    "chips_ge95": 12,
+    "min_pct": 77.0
+   },
+   "dac14adc12_rn005": {
+    "n_chips": 22,
+    "mean_pct": 74.8,
+    "ci95": [
+     67.1,
+     82.0
+    ],
+    "chips_ge95": 1,
+    "min_pct": 41.0
+   },
+   "band50_47.5C": {
+    "n_chips": 16,
+    "mean_pct": 90.8,
+    "ci95": [
+     80.1,
+     98.3
+    ],
+    "chips_ge95": 11,
+    "min_pct": 27.0
+   },
+   "band50_50.0C": {
+    "n_chips": 16,
+    "mean_pct": 96.3,
+    "ci95": [
+     91.3,
+     99.3
+    ],
+    "chips_ge95": 14,
+    "min_pct": 62.0
+   },
+   "band50_52.5C": {
+    "n_chips": 16,
+    "mean_pct": 96.1,
+    "ci95": [
+     91.1,
+     99.8
+    ],
+    "chips_ge95": 13,
+    "min_pct": 72.0
+   }
+  },
+  "band100_rn001_seed0": {
+   "97.5C": {
+    "n_chips": 10,
+    "mean_pct": 80.7,
+    "ci95": [
+     58.1,
+     97.9
+    ],
+    "chips_ge95": 6,
+    "min_pct": 5.0
+   },
+   "100.0C": {
+    "n_chips": 10,
+    "mean_pct": 73.3,
+    "ci95": [
+     48.8,
+     94.3
+    ],
+    "chips_ge95": 5,
+    "min_pct": 0.0
+   },
+   "102.5C": {
+    "n_chips": 10,
+    "mean_pct": 60.1,
+    "ci95": [
+     31.3,
+     88.0
+    ],
+    "chips_ge95": 5,
+    "min_pct": 0.0
+   },
+   "per_chip_100C": {
+    "64": 85.00000238418579,
+    "65": 9.000000357627869,
+    "66": 100.0,
+    "67": 0.0,
+    "70": 47.9999989271164,
+    "71": 100.0,
+    "72": 91.00000262260436,
+    "73": 100.0,
+    "74": 100.0,
+    "75": 100.0
+   }
+  },
+  "converter_map_seed1": {
+   "DAC13/ADC12": {
+    "chips": [
+     30,
+     31,
+     32,
+     33
+    ],
+    "rn0": {
+     "n_chips": 4,
+     "mean_pct": 93.8,
+     "ci95": [
+      89.5,
+      98.0
+     ],
+     "chips_ge95": 2,
+     "min_pct": 88.0
+    },
+    "rn005": {
+     "n_chips": 4,
+     "mean_pct": 85.8,
+     "ci95": [
+      81.8,
+      89.5
+     ],
+     "chips_ge95": 0,
+     "min_pct": 80.0
+    }
+   },
+   "DAC12/ADC12": {
+    "chips": [
+     30,
+     31,
+     32,
+     33
+    ],
+    "rn0": {
+     "n_chips": 4,
+     "mean_pct": 79.0,
+     "ci95": [
+      73.5,
+      85.0
+     ],
+     "chips_ge95": 0,
+     "min_pct": 71.0
+    },
+    "rn005": {
+     "n_chips": 4,
+     "mean_pct": 66.8,
+     "ci95": [
+      54.0,
+      79.5
+     ],
+     "chips_ge95": 0,
+     "min_pct": 54.0
+    }
+   },
+   "DAC14/ADC10": {
+    "chips": [
+     30,
+     31,
+     32,
+     33
+    ],
+    "rn0": {
+     "n_chips": 4,
+     "mean_pct": 67.7,
+     "ci95": [
+      55.0,
+      80.5
+     ],
+     "chips_ge95": 0,
+     "min_pct": 52.0
+    },
+    "rn005": {
+     "n_chips": 4,
+     "mean_pct": 51.3,
+     "ci95": [
+      43.5,
+      59.0
+     ],
+     "chips_ge95": 0,
+     "min_pct": 43.0
+    }
+   }
+  },
+  "read_averaging_seed1": {
+   "rn0.1pct_1reads": {
+    "n_chips": 2,
+    "mean_pct": 86.5,
+    "ci95": [
+     84.0,
+     89.0
+    ],
+    "chips_ge95": 0,
+    "min_pct": 84.0
+   },
+   "rn0.1pct_4reads": {
+    "n_chips": 2,
+    "mean_pct": 97.5,
+    "ci95": [
+     96.0,
+     99.0
+    ],
+    "chips_ge95": 2,
+    "min_pct": 96.0
+   },
+   "rn0.1pct_16reads": {
+    "n_chips": 2,
+    "mean_pct": 99.5,
+    "ci95": [
+     99.0,
+     100.0
+    ],
+    "chips_ge95": 2,
+    "min_pct": 99.0
+   },
+   "rn0.2pct_1reads": {
+    "n_chips": 2,
+    "mean_pct": 50.5,
+    "ci95": [
+     47.0,
+     54.0
+    ],
+    "chips_ge95": 0,
+    "min_pct": 47.0
+   },
+   "rn0.2pct_4reads": {
+    "n_chips": 2,
+    "mean_pct": 81.0,
+    "ci95": [
+     70.0,
+     92.0
+    ],
+    "chips_ge95": 0,
+    "min_pct": 70.0
+   },
+   "rn0.2pct_16reads": {
+    "n_chips": 2,
+    "mean_pct": 98.0,
+    "ci95": [
+     96.0,
+     100.0
+    ],
+    "chips_ge95": 2,
+    "min_pct": 96.0
+   }
+  },
+  "spread1pct_seed0_rn0": {
+   "n_chips": 16,
+   "mean_pct": 44.0,
+   "ci95": [
+    23.1,
+    65.5
+   ],
+   "chips_ge95": 4,
+   "min_pct": 0.0
+  }
+ }
 }
